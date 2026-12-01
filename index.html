@@ -125,7 +125,7 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mut);font-size:14px;border-to
 .plnb{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card)}.plnb .fw{width:96px;flex:none}
 .thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.thc{border:2px solid var(--line);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;background:var(--card);color:var(--ink);font:inherit;text-align:left}
 .thc[aria-pressed=true]{border-color:var(--acc)}.thc .sw{height:64px;display:flex}.thc .sw i{flex:1}.thc .tx{padding:8px 12px 12px}.thc b{display:block}.thc span{font-size:14px;color:var(--mut)}
-.ver{opacity:.8}
+.ver{opacity:.8}.pace{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}.pace .filt button{min-height:44px}
 :root[data-skin=night]{color-scheme:dark;--body:#b9c0ca;--body2:#7d8896;--hm1:#2a3f80;--hm2:#4a6fd6;--bg:#0e131a;--ink:#e8edf3;--mut:#9aa6b4;--line:#253040;--acc:#7aa7ff;--acci:#0a1530;--accs:#17264a;--band:#132a5e;--pf:#161d27;--card:#121922;--prop:#5d6670;--cp:#4a1714;--cpi:#ffb4ad;--cs:#47300a;--csi:#ffd28a}
 :root[data-skin=modern]{color-scheme:dark;--body:#bcbcbc;--body2:#7e7e7e;--hm1:#3c4a12;--hm2:#7f9a22;--bg:#101010;--ink:#f3f3f3;--mut:#a3a3a3;--line:#2b2b2b;--acc:#c6f135;--acci:#111;--accs:#262f0c;--band:#181818;--pf:#1a1a1a;--card:#151515;--prop:#5e5e5e;--cp:#4a1714;--cpi:#ffb4ad;--cs:#47300a;--csi:#ffd28a}
 :root[data-skin=modern] header.bar{border-bottom:1px solid #2b2b2b}:root[data-skin=modern] .tabs a[aria-current=page]{border-color:#c6f135}
@@ -136,7 +136,7 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mut);font-size:14px;border-to
 <header class="bar"><div class="wrap"><div class="barin"><div class="brand"><b>Gentle Strength</b><span id="hdrLv"></span></div><div class="hs"><span id="hdrSt"></span><button class="btn sm hb" data-a="theme" aria-label="Change theme">Theme</button></div></div>
 <nav class="tabs" id="tabs" aria-label="Sections"><a href="#today">Today</a><a href="#program">Program</a><a href="#moves">Moves</a><a href="#cardio">Move more</a><a href="#progress">Progress</a><a href="#gear">Gear &amp; gym</a></nav></div></header>
 <main id="view"></main>
-<footer><div class="wrap">General fitness guidance, not medical advice. If you have a health condition, an injury, are pregnant or are new to exercise, check with your doctor first. <span id="sync"></span> <span class="ver">· App version 2.1</span></div></footer>
+<footer><div class="wrap">General fitness guidance, not medical advice. If you have a health condition, an injury, are pregnant or are new to exercise, check with your doctor first. <span id="sync"></span> <span class="ver">· App version 2.2</span></div></footer>
 
 <div id="dt" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="dtName"><div class="sheetin" id="dtIn"></div></div>
 <div id="lg" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="sheetin" style="max-width:560px">
@@ -451,6 +451,9 @@ const READY={start:['Finished at least 24 of the 30 days','10 counter push-ups w
  adv:['At least 8 weeks of Advanced','5 strict pull-ups and 10 dips','30 s chest-to-wall handstand','5 box pistols on each leg','You want to add weights and machines'],
  gym:['Repeat each 8-week block, adding a little weight when every rep looks clean']};
 const UPG={lunge:'dbLunge',singleLegRDL:'dbRDL',bandCurl:'dbCurl',bandOverhead:'dbPress',bandRow:'dbRow',bandSquat:'dbGobletSquat'};
+const PACE={relaxed:{n:'Relaxed',w:.75,r:1.5,d:'Shorter work, longer rests'},steady:{n:'Steady',w:1,r:1,d:'The plan as written'},energetic:{n:'Energetic',w:1.25,r:.67,d:'Longer work, shorter rests'}};
+const pc=()=>PACE[S.set.pace]||PACE.steady,pw=x=>Math.max(10,Math.round(x*pc().w/5)*5),pr=x=>Math.max(10,Math.round(x*pc().r/5)*5);
+const paceUI=()=>`<div class="pace"><span class="help">Pace:</span><div class="filt" role="group" aria-label="Pace" style="margin:0">${Object.entries(PACE).map(([k,v])=>`<button data-pace="${k}" aria-pressed="${(S.set.pace||'steady')==k}" title="${v.d}">${v.n}</button>`).join('')}</div><span class="help">${pc().d}</span></div>`;
 function gearList(list,lv){const have=S.set.band,out=[];for(const e of list){let id=e;if(S.set.db&&(lv=='int'||lv=='adv')&&UPG[e]&&!list.includes(UPG[e])&&!out.includes(UPG[e])){out.push(UPG[e]);continue}if(EX[e].eq=='band'&&!have){id=EX[e].alt.find(a=>!list.includes(a)&&!out.includes(a))||EX[e].alt[0]}out.push(id)}return out}
 function circuit(M,rounds,w,r,hold,reps,fin,warm,cool){const S2=[];warm.forEach(([e,s])=>S2.push({e,s,k:'Warm-up'}));
  for(let k=0;k<rounds;k++)M.forEach((e,i)=>{S2.push({e,s:EX[e].plank?hold:w,k:`Round ${k+1} of ${rounds}`,main:1,reps});if(!(k==rounds-1&&i==M.length-1))S2.push({e:M[(i+1)%M.length],s:r,k:'Rest',rest:1})});
@@ -459,9 +462,9 @@ const mk=(a,k)=>a.map(([e,s])=>({e,s,k}));
 function plan(lv,d){
  if(lv=='start'){const w=Math.min(3,Math.floor((d-1)/7)),ty=d<=28?'ABCABCR'[(d-1)%7]:(d==29?'A':'B'),W=SW[w];
   if(ty=='R')return{t:'Easy day',kind:'R',wk:w+1,tip:'Loosen up, then take an easy 10–20 minute walk if you feel well.',steps:mk(EASY,'Easy day'),cardio:CARD.start.c};
-  const M=STY[ty][1](w);return{t:STY[ty][0],kind:'S',wk:w+1,wn:W.n,tip:W.tip,M,rounds:2,w:W.w,r:W.r,hold:W.hold,reps:W.reps,steps:circuit(M,2,W.w,W.r,W.hold,W.reps,w==3,WARM,COOL)}}
+  const M=STY[ty][1](w),a=pw(W.w),b=pr(W.r),c=pw(W.hold);return{t:STY[ty][0],kind:'S',wk:w+1,wn:W.n,tip:W.tip,M,rounds:2,w:a,r:b,hold:c,reps:W.reps,steps:circuit(M,2,a,b,c,W.reps,w==3,WARM,COOL)}}
  const V=LV[lv],wi=Math.floor((d-1)/7),code=WEEK[(d-1)%7];
- if(code[0]=='S'){const[nm,list]=V.S[+code[1]],M=gearList(list,lv),[w,r]=V.wk(wi),h=V.hold(wi);return{t:nm,kind:'S',wk:wi+1,tip:V.tip,M,rounds:V.rounds,w,r,hold:h,reps:V.reps,steps:circuit(M,V.rounds,w,r,h,V.reps,false,V.warm||WARM,COOL2)}}
+ if(code[0]=='S'){const[nm,list]=V.S[+code[1]],M=gearList(list,lv),w=pw(V.wk(wi)[0]),r=pr(V.wk(wi)[1]),h=pw(V.hold(wi));return{t:nm,kind:'S',wk:wi+1,tip:V.tip,M,rounds:V.rounds,w,r,hold:h,reps:V.reps,steps:circuit(M,V.rounds,w,r,h,V.reps,false,V.warm||WARM,COOL2)}}
  if(code=='C')return{t:'Cardio + core',kind:'C',wk:wi+1,tip:'A short core-and-stretch session, plus your cardio.',steps:mk(MINI,'Core & stretch'),cardio:CARD[lv].c};
  if(code=='L')return{t:'Longer cardio',kind:'L',wk:wi+1,tip:'An easy, longer session outdoors or indoors — pick by the weather.',steps:mk(MINI2,'Stretch'),cardio:CARD[lv].l};
  return{t:'Stretch & recover',kind:'M',wk:wi+1,tip:'Recovery makes you stronger. Gentle stretching, and an easy short walk if you like.',steps:mk(MOB,'Stretch')}}
@@ -482,12 +485,12 @@ const SEA={winter:{n:'Winter',intro:'Short days and cold air: most of your cardi
   sess:{n:'Trail hike with hill pushes',d:'On a trail or a hilly street.',warm:[['walk',180,'Easy start']],rounds:4,set:[['hike',90,'Uphill push'],['walk',90,'Easy walk']],rest:0,cool:[['hike',180,'Steady hike'],['walk',120,'Cool-down walk'],['hamstring',60]]}}};
 function seasonSess(k){const se=SEA[k].sess,li=LVO.indexOf(S.level),st=[],swap=id=>(id=='jog'&&li<2)?'walk':(id=='jumpRope'&&li<1)?'march':id,lab=(id,l)=>id=='jog'&&li<2?'Fast walk':id=='jumpRope'&&li<1?'Fast march':l;
  se.warm.forEach(([e,s2,l])=>st.push({e:swap(e),s:s2,k:'Warm-up'+(l?' · '+lab(e,l):'')}));
- for(let r=0;r<se.rounds;r++){se.set.forEach(([e,s2,l],i)=>{st.push({e:swap(e),s:s2,k:`Round ${r+1} of ${se.rounds} · ${lab(e,l)}`});if(se.rest&&i==se.set.length-1&&r<se.rounds-1)st.push({e:swap(se.set[0][0]),s:se.rest,k:'Rest',rest:1})})}
+ for(let r=0;r<se.rounds;r++){se.set.forEach(([e,s2,l],i)=>{st.push({e:swap(e),s:pw(s2),k:`Round ${r+1} of ${se.rounds} · ${lab(e,l)}`});if(se.rest&&i==se.set.length-1&&r<se.rounds-1)st.push({e:swap(se.set[0][0]),s:pr(se.rest),k:'Rest',rest:1})})}
  se.cool.forEach(([e,s2,l])=>st.push({e:swap(e),s:s2,k:'Cool-down'+(l?' · '+l:'')}));return{t:se.n,kind:'X',steps:st}}
 const seasonNow=()=>{if(S.set.season&&S.set.season!='auto')return S.set.season;let m=new Date().getMonth();if(S.set.hemi=='S')m=(m+6)%12;return m==11||m<2?'winter':m<5?'spring':m<8?'summer':'autumn'};
 /* ===== state ===== */
 const K='gs-app-v1',today=()=>ds(new Date()),ds=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
-const DEF=()=>({v:1,level:'start',day:{start:1,beg:1,int:1,adv:1,gym:1},done:{start:[],beg:[],int:[],adv:[],gym:[]},ready:{start:[],beg:[],int:[],adv:[],gym:[]},log:[],tests:[],skills:{hs:[],flag:[]},set:{band:false,db:false,hemi:'N',season:'auto',goal:5,theme:'classic',sound:'tick'},upd:0});
+const DEF=()=>({v:1,level:'start',day:{start:1,beg:1,int:1,adv:1,gym:1},done:{start:[],beg:[],int:[],adv:[],gym:[]},ready:{start:[],beg:[],int:[],adv:[],gym:[]},log:[],tests:[],skills:{hs:[],flag:[]},set:{band:false,db:false,hemi:'N',pace:'steady',season:'auto',goal:5,theme:'classic',sound:'tick'},upd:0});
 function fix(o){const d=DEF();if(!o||typeof o!='object')return d;const r={...d,...o};for(const k of ['day','done','ready','set'])r[k]={...d[k],...(o[k]||{})};
  if(!LVO.includes(r.level))r.level='start';r.log=Array.isArray(r.log)?r.log:[];r.skills={hs:[],flag:[],...(o.skills||{})};r.tests=Array.isArray(r.tests)?r.tests:[];for(const l of LVO){if(!Array.isArray(r.done[l]))r.done[l]=[];if(!Array.isArray(r.ready[l]))r.ready[l]=[];r.day[l]=Math.max(1,Math.min(LV[l].len,+r.day[l]||1))}return r}
 let S;try{S=fix(JSON.parse(localStorage.getItem(K)))}catch(e){S=DEF()}
@@ -546,7 +549,7 @@ function vToday(){const lv=S.level,d=S.day[lv],P=plan(lv,d),V2=LV[lv],dn=S.done[
  const gl=glance(P),n=LISTS.today.length;
  return `<section class="band hero"><div class="wrap herog"><div><p class="kick">${V2.n} · Day ${d} of ${V2.len}${P.wk?' · Week '+P.wk:''}${P.wn?' · '+P.wn:''}</p><h1>${P.t}</h1><p class="meta">${meta} · ${n} moves</p><p>${P.tip}</p>${test}
  <div class="btns"><button class="btn pri" data-a="walk">Start with move 1</button><button class="btn" data-a="start">Timed session</button><button class="btn" data-a="log">${dn?'Done ✓ · log again':'Log as done'}</button></div>
- <div class="dnav"><button class="btn sm" data-a="prev"${d<=1?' disabled':''}>‹ Day ${Math.max(1,d-1)}</button><button class="btn sm" data-a="next"${d>=V2.len?' disabled':''}>Day ${Math.min(V2.len,d+1)} ›</button><a class="btn sm" href="#program" style="display:inline-flex;align-items:center;text-decoration:none">All days</a></div></div>
+ ${paceUI()}<div class="dnav"><button class="btn sm" data-a="prev"${d<=1?' disabled':''}>‹ Day ${Math.max(1,d-1)}</button><button class="btn sm" data-a="next"${d>=V2.len?' disabled':''}>Day ${Math.min(V2.len,d+1)} ›</button><a class="btn sm" href="#program" style="display:inline-flex;align-items:center;text-decoration:none">All days</a></div></div>
  <figure class="herofig"><button class="card" data-open="${hero}" data-list="today" data-i="${Math.max(0,LISTS.today.indexOf(hero))}" style="width:100%;border:0;background:none">${fwH(hero,'big')}</button><figcaption>${P.M?'First in the circuit':'Featured'}: ${EX[hero].n}. ${LEG}</figcaption></figure></div></section>
  <section class="band"><div class="wrap">${habit()}${P.cardio?cardioBox(P):''}<h2>Today at a glance</h2><p class="help">All ${n} moves in order. Tap any one for the big picture, then use <b>Next</b> to go through the rest.</p>${gl}${RULES}</div></section>`}
 let wkSel=null;
@@ -575,14 +578,14 @@ function vMoves(){let ids=Object.keys(EX).filter(id=>!EX[id].hidden&&(mvCat=='al
 function vCardio(){const sk=seasonNow(),se=SEA[sk],C=CARD[S.level],w=weekDays(),cm=S.log.filter(l=>l.k=='Cardio'&&w.includes(l.d)).reduce((a,l)=>a+(+l.min||0),0);
  LISTS.cardio=se.acts;const SS=seasonSess(sk),smin=mins(SS.steps),li=LVO.indexOf(S.level);
  const sd=se.sess,sw=id=>(id=='jog'&&li<2)?'walk':(id=='jumpRope'&&li<1)?'march':id,lb=(id,l)=>id=='jog'&&li<2?'Fast walk':id=='jumpRope'&&li<1?'Fast march':(l||EX[id].n),dur=x=>x>=60&&x%60==0?x/60+' min':x+' s',it=a=>a.map(([e,x,l])=>`${esc(lb(e,l))} ${dur(x)}`).join(', ');
- const list=`<li><b>Warm-up:</b> ${it(sd.warm)}</li><li><b>Main set, ${sd.rounds} rounds${sd.rest?` (${sd.rest} s rest between rounds)`:''}:</b> ${it(sd.set)}</li><li><b>Cool-down:</b> ${it(sd.cool)}</li>`;
+ const list=`<li><b>Warm-up:</b> ${it(sd.warm)}</li><li><b>Main set, ${sd.rounds} rounds${sd.rest?` (${pr(sd.rest)} s rest between rounds)`:''}:</b> ${it(sd.set.map(([e,x,l])=>[e,pw(x),l]))}</li><li><b>Cool-down:</b> ${it(sd.cool)}</li>`;
  return `<section class="band hero"><div class="wrap herog"><div><p class="kick">Move more · ${se.n}${S.set.season=='auto'?' (from today’s date)':''}</p><h1>${se.n} cardio</h1><p>${se.intro}</p>
  <div class="sea" role="group" aria-label="Season" style="margin-top:12px">${['auto','winter','spring','summer','autumn'].map(x=>`<button class="btn sm${(S.set.season||'auto')==x?' pri':''}" data-sea="${x}">${x=='auto'?'Auto':SEA[x].n}</button>`).join('')}</div>
  <div class="form" style="max-width:260px;margin-top:12px"><div><label for="hemi">Where you live</label><select id="hemi"><option value="N"${S.set.hemi!='S'?' selected':''}>Northern hemisphere</option><option value="S"${S.set.hemi=='S'?' selected':''}>Southern hemisphere</option></select></div></div></div>
  <figure class="herofig"><button class="card" data-open="${se.acts[0]}" data-list="cardio" style="width:100%;border:0;background:none">${fwH(se.acts[0],'big')}</button><figcaption>Top pick: ${EX[se.acts[0]].n}. ${LEG}</figcaption></figure></div></section>
  <section class="band"><div class="wrap"><div class="cbox" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)"><div><p class="kick">${se.n} session · about ${smin} min</p><h2>${se.sess.n}</h2><p class="help">${se.sess.d}</p><ul>${list}</ul>
  ${li<2&&(sk=='summer'||sk=='winter')?'<p class="help">At your level, jogging becomes fast walking and jump rope becomes fast marching.</p>':''}
- <div class="btns"><button class="btn pri" data-a="sess">Start timed session</button><button class="btn" data-a="logc">Log cardio</button></div></div>
+ ${paceUI()}<div class="btns"><button class="btn pri" data-a="sess">Start timed session</button><button class="btn" data-a="logc">Log cardio</button></div></div>
  <div><h3>${se.n} tips</h3><ul>${se.tips.map(t=>`<li>${t}</li>`).join('')}</ul><p class="help"><b>Your weekly target at ${LV[S.level].n}:</b> ${C.c}${C.l?`, plus one longer day: ${C.l}`:''}. This week: <b>${cm} min</b> logged.</p></div></div>
  <h2>${se.n} activities</h2><p class="help">Tap any activity for how to do it. Pick what you enjoy — any of these counts as cardio.</p>
  <div class="cards" style="margin-top:12px">${se.acts.map(a=>`<button class="card" data-open="${a}" data-list="cardio">${fwH(a)}<div class="tx"><b>${EX[a].n}</b><p class="help" style="margin:4px 0">${REC[a]||''}</p>${EX[a].lv>li?`<span class="chip">From ${['Start','Beginner','Intermediate','Advanced','Gym'][EX[a].lv]}</span>`:''}</div></button>`).join('')}</div></div></section>`}
@@ -672,7 +675,8 @@ $('#lgF').onsubmit=e=>{e.preventDefault();const k=$('#lgK').value,en={id:'l'+Dat
   if(S.day[LG.lv]==LG.day){let d=LG.day;while(d<LV[LG.lv].len&&dn.includes(d))d++;S.day[LG.lv]=d}}
  S.log.push(en);save();$('#lg').hidden=true;document.body.style.overflow='';route();toast(en.rpe>=8?'Saved. That felt hard — ease back next time.':'Saved. Nice work!')};
 /* ===== actions ===== */
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-th],[data-open],[data-wk],[data-day],[data-lv],[data-cat],[data-sea],[data-tc],[data-del],[data-tdel]');if(!t)return;const a=t.dataset.a;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-pace],[data-th],[data-open],[data-wk],[data-day],[data-lv],[data-cat],[data-sea],[data-tc],[data-del],[data-tdel]');if(!t)return;const a=t.dataset.a;
+ if(t.dataset.pace){S.set.pace=t.dataset.pace;save();route();toast(`Pace: ${pc().n} — ${pc().d.toLowerCase()}`);return}
  if(t.dataset.th){S.set.theme=t.dataset.th;applyTheme();save();openTheme();return}
  if(t.dataset.open){openDetail(t.dataset.open,t.dataset.list,t.dataset.i);return}
  if(t.dataset.wk){wkSel=+t.dataset.wk;route();return}
