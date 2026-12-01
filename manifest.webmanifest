@@ -1,7 +1,7 @@
 {
   "name": "Gentle Strength",
   "short_name": "Strength",
-  "description": "Kidney-gentle calisthenics: levels, animated moves, cardio and progress.",
+  "description": "Calisthenics from first push-up to handstand: levels, animated moves, cardio and progress.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
