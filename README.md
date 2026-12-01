@@ -4,16 +4,20 @@ A free calisthenics training web app: from your first push-up to the handstand a
 
 **Open the app:** https://alibahrami7116.github.io/gentle-strength/
 
+**نسخه‌ی فارسی (Persian):** https://alibahrami7116.github.io/gentle-strength/fa/
+
 ## What it does
 
 - **Levels:** Start (30 days) → Beginner → Intermediate → Advanced → Gym. Move up when you're ready.
-- **70 animated moves** with the worked muscles highlighted: body-weight, bands, pull-up bar, dip bars, dumbbells, kettlebell and gym machines.
+- **80+ animated moves** with the worked muscles highlighted: body-weight, bands, pull-up bar, dip bars, dumbbells, kettlebell and gym machines.
 - **Day at a glance:** every session as numbered picture tiles, then step through each move.
 - **Timed sessions** with rests, countdown and tick-tock sounds.
 - **Skill paths** for the handstand and the human flag.
 - **Cardio** suggestions that change with the season: walking, jogging, cycling, rowing.
 - **Progress:** streaks, a weekly goal, an activity calendar and strength check-ins.
 - **Themes:** Classic, Night, Modern, Ocean and Easy read.
+- **Woman or man figure**, with an optional glute-focus set.
+- **Persian (فارسی) version** in right-to-left layout with Persian digits and dates.
 
 ## Install on your phone
 
