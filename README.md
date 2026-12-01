@@ -15,7 +15,7 @@ A free calisthenics training web app: from your first push-up to the handstand a
 - **Skill paths** for the handstand and the human flag.
 - **Cardio** suggestions that change with the season: walking, jogging, cycling, rowing.
 - **Progress:** streaks, a weekly goal, an activity calendar and strength check-ins.
-- **Themes:** Classic, Night, Modern, Ocean and Easy read.
+- **Themes and fonts:** Classic, Night, Modern, Ocean and Easy read, plus a choice of fonts for English and Persian.
 - **Woman or man figure**, with an optional glute-focus set.
 - **Persian (فارسی) version** in right-to-left layout with Persian digits and dates.
 
