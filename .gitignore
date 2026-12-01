@@ -1,3 +1,6 @@
 .DS_Store
 *.zip
 .vscode/
+
+# work-in-progress builds (not published until release)
+dev/next/

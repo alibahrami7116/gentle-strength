@@ -1,0 +1,154 @@
+Mat|زیرانداز
+Rest|استراحت
+Play|ادامه
+Resume|ادامه
+Featured|پیشنهاد ویژه
+A wall|یک دیوار
+Own it|تسلط کامل
+Fast walk|پیاده‌روی سریع
+Dumbbells|دمبل
+Easy walk|پیاده‌روی آرام
+6–8 reps|۶ تا ۸ تکرار
+8–10 reps|۸ تا ۱۰ تکرار
+10–12 reps|۱۰ تا ۱۲ تکرار
+12–15 reps|۱۲ تا ۱۵ تکرار
+10–12 slow reps|۱۰ تا ۱۲ تکرار آهسته
+10–15 controlled reps|۱۰ تا ۱۵ تکرار کنترل‌شده
+12–15 slow reps (3 s down)|۱۲ تا ۱۵ تکرار آهسته (۳ ثانیه پایین آمدن)
+10–12 reps with a weight that feels 7 out of 10|۱۰ تا ۱۲ تکرار با وزنه‌ای که سختی‌اش ۷ از ۱۰ است
+Hang 60 s|۶۰ ثانیه آویزان
+Hold 60 s|۶۰ ثانیه نگه دارید
+Hold 20 s|۲۰ ثانیه نگه دارید
+Hold 5–10 s|۵ تا ۱۰ ثانیه نگه دارید
+Hold 60 s each side|هر طرف ۶۰ ثانیه نگه دارید
+Hold 3–5 s, then longer|۳ تا ۵ ثانیه نگه دارید، بعد بیشتر
+Balance 10 s, then 30 s|۱۰ ثانیه تعادل، بعد ۳۰ ثانیه
+10 good reps|۱۰ تکرار درست
+8 strict reps|۸ تکرار دقیق
+Easy start|شروع آرام
+Fast march|رژه‌ی سریع
+Steady hike|کوه‌پیمایی یکنواخت
+Uphill push|سربالایی با قدرت
+Gym machine|دستگاه باشگاه
+Pull-up bar|میله‌ی بارفیکس
+Get stronger|قوی‌تر شوید
+Sturdy chair|صندلی محکم
+No equipment|بدون وسیله
+Walking shoes|کفش پیاده‌روی
+Knee-to-elbow|زانو به آرنج
+Man figure on|آدمک مرد فعال شد
+Day 1 check-in|ارزیابی روز ۱
+Day 30 check-in|ارزیابی روز ۳۰
+Bench step-ups|استپ‌آپ روی نیمکت
+Cool-down walk|پیاده‌روی سرد کردن
+Build the habit|ساختن عادت
+Resistance band|کش ورزشی
+Backup restored|نسخه‌ی پشتیبان بازگردانی شد
+Glute focus off|تمرکز روی باسن خاموش شد
+Glute focus on|تمرکز روی باسن روشن شد
+Kitchen counter|کابینت آشپزخانه
+10–15 min daily|روزانه ۱۰ تا ۱۵ دقیقه
+Learn the moves|یادگیری حرکات
+Very sturdy table|میز خیلی محکم
+Bench + dumbbells|نیمکت + دمبل
+Step-ups on a stair|استپ‌آپ روی پله
+First in the circuit|اولین حرکت تمرین
+Strong vertical pole|تیرک عمودی محکم
+A wall, a chair, a mat|یک دیوار، یک صندلی، یک زیرانداز
+Sturdy box or low bench|جعبه‌ی محکم یا نیمکت کوتاه
+Bike or stationary bike|دوچرخه یا دوچرخه‌ی ثابت
+Sit down if you need to.|اگر لازم است بنشینید.
+Enter at least one number|دست‌کم یک عدد وارد کنید
+Hold and keep breathing.|نگه دارید و نفس بکشید.
+Dumbbell versions removed|نسخه‌های دمبلی حذف شدند
+Parallettes or yoga blocks|پارالت یا بلوک یوگا
+Dip bars (or two sturdy chairs)|میله‌ی دیپ (یا دو صندلی محکم)
+Start today’s session|شروع جلسه‌ی امروز
+Select the text and copy it|متن را انتخاب و کپی کنید
+Saved to your Claude account.|در حساب Claude شما ذخیره شد.
+That backup could not be read|این نسخه‌ی پشتیبان خوانده نشد
+Band moves added to your plan|حرکات کش به برنامه‌تان اضافه شد
+20 min strength, 30–45 min cardio|۲۰ دقیقه قدرتی، ۳۰ تا ۴۵ دقیقه کاردیو
+Gym machines, dumbbells, kettlebell|دستگاه‌های باشگاه، دمبل، کتل‌بل
+15–20 min strength, 25–40 min cardio|۱۵ تا ۲۰ دقیقه قدرتی، ۲۵ تا ۴۰ دقیقه کاردیو
+25–30 min strength, 30–40 min cardio|۲۵ تا ۳۰ دقیقه قدرتی، ۳۰ تا ۴۰ دقیقه کاردیو
+12–15 min strength, 20–30 min cardio|۱۲ تا ۱۵ دقیقه قدرتی، ۲۰ تا ۳۰ دقیقه کاردیو
+Band moves swapped for body-weight ones|حرکات کش با حرکات وزن بدن جایگزین شدند
+Shake out your arms and legs if you like|اگر خواستید دست‌ها و پاها را تکان دهید
+From side planks to a full flag on a pole.|از پلانک پهلو تا پرچم کامل روی تیرک.
+From pike holds to a freestanding handstand.|از حالت پایک تا بالانس دست آزاد.
+Dumbbell versions added at Intermediate and Advanced|نسخه‌های دمبلی به سطح متوسط و پیشرفته اضافه شدند
+Bright blue, follows your phone’s light or dark mode|آبی روشن، با حالت روشن یا تیره‌ی گوشی هماهنگ می‌شود
+Breathe in through your nose, out slowly through your mouth|از بینی دم بگیرید و آرام از دهان بازدم کنید
+Breathe in through your nose, out slowly through your mouth. Shake out your arms.|از بینی دم بگیرید و آرام از دهان بازدم کنید. دست‌ها را تکان دهید.
+Repeat each 8-week block, adding a little weight when every rep looks clean|هر دوره‌ی ۸ هفته‌ای را تکرار کنید و وقتی همه‌ی تکرارها تمیز است کمی وزنه اضافه کنید
+Two new moves: counter push-ups and reverse lunges. Take 3 seconds on the way down.|دو حرکت جدید: شنا روی کابینت و لانج معکوس. پایین آمدن را ۳ ثانیه طول دهید.
+Stand tall, hands on hips|صاف بایستید، دست‌ها روی کمر
+Chest-to-wall handstand|بالانس دست رو به دیوار
+Freestanding handstand|بالانس دست آزاد
+Handstand|بالانس دست
+Body-weight strength|قدرتی با وزن بدن
+Bands|کش ورزشی
+Core|شکم
+Dumbbells & kettlebell|دمبل و کتل‌بل
+Gym machines|دستگاه‌های باشگاه
+Gear|وسایل
+Goal|هدف
+Then|بعد
+Top pick|بهترین انتخاب
+Gym|باشگاه
+Start|شروع
+Beginner|مبتدی
+Intermediate|متوسط
+Advanced|پیشرفته
+Relaxed|آرام
+Steady|معمولی
+Energetic|پرانرژی
+Autumn|پاییز
+Spring|بهار
+Summer|تابستان
+Winter|زمستان
+Move more|بیشتر تحرک
+Cool-down|سرد کردن
+Warm-up|گرم کردن
+Any muscle|همه‌ی عضلات
+Strength|قدرتی
+Cardio|کاردیو
+Mobility|انعطاف و تحرک
+Walk|پیاده‌روی
+Easy jog|دویدن آرام
+Bike|دوچرخه
+Hike|کوه‌پیمایی
+Swim|شنا
+Rower|روئینگ
+Stair climbing|بالا رفتن از پله
+Jump rope|طناب‌زنی
+Jump rope (or fast march)|طناب‌زنی (یا رژه‌ی سریع)
+Boxing|بوکس
+Skiing|اسکی
+Other|سایر
+Mat, low step, sturdy table; a pull-up bar helps|زیرانداز، پله‌ی کوتاه، میز محکم؛ میله‌ی بارفیکس کمک می‌کند
+Pull-up bar, dip bars (or two sturdy chairs), table, step|میله‌ی بارفیکس، میله‌ی دیپ (یا دو صندلی محکم)، میز، پله
+Pull-up bar, dip bars, wall, box; a pole for flag work|میله‌ی بارفیکس، میله‌ی دیپ، دیوار، جعبه؛ یک تیرک برای تمرین پرچم
+Start your streak ›|شروع زنجیره ›
+tab.|ثبت کنید.
+alternate|یک‌درمیان
+switch halfway|نیمه‌ی راه عوض کنید
+main|اصلی
+Switch sides halfway|نیمه‌ی راه طرف را عوض کنید
+Switch sides halfway.|نیمه‌ی راه طرف را عوض کنید.
+Saved on this phone.|روی این گوشی ذخیره شد.
+Look|ظاهر
+rest|استراحت
+L|L
+V|V
+English version|نسخه‌ی انگلیسی
+You can also copy a backup and paste it back later.|می‌توانید یک نسخه‌ی پشتیبان کپی کنید و بعداً دوباره بچسبانید.
+You can also copy a backup and paste it back later|می‌توانید یک نسخه‌ی پشتیبان کپی کنید و بعداً دوباره بچسبانید
+Font|فونت
+Gentle Strength|Gentle Strength
+Sporty and compact|ورزشی و فشرده
+Clean and modern|تمیز و مدرن
+Round and friendly|گرد و دوستانه
+Made for easy reading|ساخته‌شده برای خواندن آسان
+Elegant serif|سریف شکیل
