@@ -28,3 +28,39 @@
 5. **Content and player.** Fill every split with sessions at each level (Beginner → Advanced → Gym). Make the player handle sets (set N of M, rest timer, optional weight field). Logging stays compatible with existing history.
 6. **Persian.** Translate every new string in `dev/fa/dict_extra.txt`. Build the preview and run `dev/check.py` on the Persian preview until it reports 0 misses and no errors.
 7. **Quality check and summary.** Run a full click-through in both languages, take phone-size screenshots and fix layout problems. Update the README text in a draft (`dev/next/README-draft.md`). Write a short summary for the user in the log: what is new, the number of moves, and what to try in the preview.
+
+## Motion clips (added 2026-12-01 at the user's request)
+
+The user wants realistic video clips, made with an OpenAI model, next to the drawn figures. Every move from beginner to gym gets one, in a man and a woman version. This is ongoing: whenever moves are added, their clips are planned too. The drawn figure stays as an option.
+
+**Folder:** `dev/next/media/`. It is not published until release.
+
+- `cards/<id>.json` holds one motion card per move:
+  - the view and timing;
+  - the phases, with body positions;
+  - the equipment and the muscles (primary red, secondary orange);
+  - the man and woman look;
+  - a `must_not` checklist;
+  - a ready prompt.
+- `QUEUE.md` lists the move ids that are waiting for clips.
+- `inbox/` is where new clips arrive, named `<id>-m.mp4` and `<id>-w.mp4`. The user makes them, with Codex or a script; Claude can't call OpenAI from its workspace.
+- `ok/` holds clips that passed review. `REVIEW.md` records what was wrong with rejected clips, so the redo can fix it.
+
+**Every run, on top of its step:**
+
+1. For each move added in that run, write its motion card and add the id to `QUEUE.md`.
+2. If `inbox/` has clips, review them:
+   - Pull out about 8 frames.
+   - Compare them with the card's phases and `must_not` list, and check that the man and woman versions match.
+   - Move good clips to `ok/`. For a bad clip, write the problems in `REVIEW.md` and keep its id in the queue.
+
+**Extra steps after step 7:**
+
+8. **Motion cards for the existing moves.** Write a card for every move that doesn't have one, most-used moves first.
+9. **Video option in the app.** Do this once some clips are in `ok/`:
+   - Add a setting, "Animation: Drawn / Video".
+   - A move with an accepted clip plays it, man or woman by the figure setting. Other moves keep the drawn figure.
+   - The muscle map and chips stay visible.
+   - Clips load when a move opens; they are not pre-cached for offline.
+   - Add the Persian strings.
+   - If no clips have arrived yet, skip this step and come back to it.
