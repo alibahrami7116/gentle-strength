@@ -125,7 +125,7 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mut);font-size:14px;border-to
 .plnb{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card)}.plnb .fw{width:96px;flex:none}
 .thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.thc{border:2px solid var(--line);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;background:var(--card);color:var(--ink);font:inherit;text-align:left}
 .thc[aria-pressed=true]{border-color:var(--acc)}.thc .sw{height:64px;display:flex}.thc .sw i{flex:1}.thc .tx{padding:8px 12px 12px}.thc b{display:block}.thc span{font-size:14px;color:var(--mut)}
-.ver{opacity:.8}.pace{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}.pace .filt button{min-height:44px}
+.ver{opacity:.8}.total{font-size:20px;margin:10px 0 0}.total b{font:700 30px/1 'Barlow Condensed',sans-serif;color:var(--acc)}.total span{color:var(--mut);font-size:16px}.pace{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}.pace .filt button{min-height:44px}
 :root[data-skin=night]{color-scheme:dark;--body:#b9c0ca;--body2:#7d8896;--hm1:#2a3f80;--hm2:#4a6fd6;--bg:#0e131a;--ink:#e8edf3;--mut:#9aa6b4;--line:#253040;--acc:#7aa7ff;--acci:#0a1530;--accs:#17264a;--band:#132a5e;--pf:#161d27;--card:#121922;--prop:#5d6670;--cp:#4a1714;--cpi:#ffb4ad;--cs:#47300a;--csi:#ffd28a}
 :root[data-skin=modern]{color-scheme:dark;--body:#bcbcbc;--body2:#7e7e7e;--hm1:#3c4a12;--hm2:#7f9a22;--bg:#101010;--ink:#f3f3f3;--mut:#a3a3a3;--line:#2b2b2b;--acc:#c6f135;--acci:#111;--accs:#262f0c;--band:#181818;--pf:#1a1a1a;--card:#151515;--prop:#5e5e5e;--cp:#4a1714;--cpi:#ffb4ad;--cs:#47300a;--csi:#ffd28a}
 :root[data-skin=modern] header.bar{border-bottom:1px solid #2b2b2b}:root[data-skin=modern] .tabs a[aria-current=page]{border-color:#c6f135}
@@ -136,7 +136,7 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mut);font-size:14px;border-to
 <header class="bar"><div class="wrap"><div class="barin"><div class="brand"><b>Gentle Strength</b><span id="hdrLv"></span></div><div class="hs"><span id="hdrSt"></span><button class="btn sm hb" data-a="theme" aria-label="Change theme">Theme</button></div></div>
 <nav class="tabs" id="tabs" aria-label="Sections"><a href="#today">Today</a><a href="#program">Program</a><a href="#moves">Moves</a><a href="#cardio">Move more</a><a href="#progress">Progress</a><a href="#gear">Gear &amp; gym</a></nav></div></header>
 <main id="view"></main>
-<footer><div class="wrap">General fitness guidance, not medical advice. If you have a health condition, an injury, are pregnant or are new to exercise, check with your doctor first. <span id="sync"></span> <span class="ver">· App version 2.2</span></div></footer>
+<footer><div class="wrap">General fitness guidance, not medical advice. If you have a health condition, an injury, are pregnant or are new to exercise, check with your doctor first. <span id="sync"></span> <span class="ver">· App version 2.3</span></div></footer>
 
 <div id="dt" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="dtName"><div class="sheetin" id="dtIn"></div></div>
 <div id="lg" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="sheetin" style="max-width:560px">
@@ -452,23 +452,28 @@ const READY={start:['Finished at least 24 of the 30 days','10 counter push-ups w
  gym:['Repeat each 8-week block, adding a little weight when every rep looks clean']};
 const UPG={lunge:'dbLunge',singleLegRDL:'dbRDL',bandCurl:'dbCurl',bandOverhead:'dbPress',bandRow:'dbRow',bandSquat:'dbGobletSquat'};
 const PACE={relaxed:{n:'Relaxed',w:.75,r:1.5,d:'Shorter work, longer rests'},steady:{n:'Steady',w:1,r:1,d:'The plan as written'},energetic:{n:'Energetic',w:1.25,r:.67,d:'Longer work, shorter rests'}};
-const pc=()=>PACE[S.set.pace]||PACE.steady,pw=x=>Math.max(10,Math.round(x*pc().w/5)*5),pr=x=>Math.max(10,Math.round(x*pc().r/5)*5);
+const pc=()=>PACE[S.set.pace]||PACE.steady,pw=(x,e)=>e&&EX[e]&&EX[e].each?Math.max(20,Math.round(x*pc().w/10)*10):Math.max(10,Math.round(x*pc().w/5)*5),pr=x=>Math.max(10,Math.round(x*pc().r/5)*5);
+const prs=t=>String(t).replace(/^(\d+)–(\d+)/,(m,a,b)=>{const f=pc().w;let x=Math.max(1,Math.round(a*f)),y=Math.max(x+1,Math.round(b*f));return x+'–'+y});
+const fmtT=sec=>{sec=Math.round(sec);const m=Math.floor(sec/60),r=sec%60;return m?`${m} min${r?` ${r} s`:''}`:`${r} s`};
+const totS=st=>st.reduce((a,x)=>a+x.s,0);
+const secT=(st,f)=>st.filter(f).reduce((a,x)=>a+x.s,0);
 const paceUI=()=>`<div class="pace"><span class="help">Pace:</span><div class="filt" role="group" aria-label="Pace" style="margin:0">${Object.entries(PACE).map(([k,v])=>`<button data-pace="${k}" aria-pressed="${(S.set.pace||'steady')==k}" title="${v.d}">${v.n}</button>`).join('')}</div><span class="help">${pc().d}</span></div>`;
 function gearList(list,lv){const have=S.set.band,out=[];for(const e of list){let id=e;if(S.set.db&&(lv=='int'||lv=='adv')&&UPG[e]&&!list.includes(UPG[e])&&!out.includes(UPG[e])){out.push(UPG[e]);continue}if(EX[e].eq=='band'&&!have){id=EX[e].alt.find(a=>!list.includes(a)&&!out.includes(a))||EX[e].alt[0]}out.push(id)}return out}
-function circuit(M,rounds,w,r,hold,reps,fin,warm,cool){const S2=[];warm.forEach(([e,s])=>S2.push({e,s,k:'Warm-up'}));
- for(let k=0;k<rounds;k++)M.forEach((e,i)=>{S2.push({e,s:EX[e].plank?hold:w,k:`Round ${k+1} of ${rounds}`,main:1,reps});if(!(k==rounds-1&&i==M.length-1))S2.push({e:M[(i+1)%M.length],s:r,k:'Rest',rest:1})});
- if(fin)S2.push({e:'march',s:60,k:'Finisher'});cool.forEach(([e,s])=>S2.push({e,s,k:'Cool-down'}));return S2}
-const mk=(a,k)=>a.map(([e,s])=>({e,s,k}));
+function circuit(M,rounds,w,r,hold,reps,fin,warm,cool){const S2=[];warm.forEach(([e,s])=>S2.push({e,s:pw(s,e),k:'Warm-up'}));
+ for(let k=0;k<rounds;k++)M.forEach((e,i)=>{S2.push({e,s:EX[e].plank?hold:(EX[e].each&&w%2?w+5:w),k:`Round ${k+1} of ${rounds}`,main:1,reps});if(!(k==rounds-1&&i==M.length-1))S2.push({e:M[(i+1)%M.length],s:r,k:'Rest',rest:1})});
+ if(fin)S2.push({e:'march',s:pw(60),k:'Finisher'});cool.forEach(([e,s])=>S2.push({e,s:pw(s,e),k:'Cool-down'}));return S2}
+const mk=(a,k)=>a.map(([e,s])=>({e,s:pw(s,e),k}));
 function plan(lv,d){
  if(lv=='start'){const w=Math.min(3,Math.floor((d-1)/7)),ty=d<=28?'ABCABCR'[(d-1)%7]:(d==29?'A':'B'),W=SW[w];
   if(ty=='R')return{t:'Easy day',kind:'R',wk:w+1,tip:'Loosen up, then take an easy 10–20 minute walk if you feel well.',steps:mk(EASY,'Easy day'),cardio:CARD.start.c};
-  const M=STY[ty][1](w),a=pw(W.w),b=pr(W.r),c=pw(W.hold);return{t:STY[ty][0],kind:'S',wk:w+1,wn:W.n,tip:W.tip,M,rounds:2,w:a,r:b,hold:c,reps:W.reps,steps:circuit(M,2,a,b,c,W.reps,w==3,WARM,COOL)}}
+  const M=STY[ty][1](w),a=pw(W.w),b=pr(W.r),c=pw(W.hold);return{t:STY[ty][0],kind:'S',wk:w+1,wn:W.n,tip:W.tip,M,rounds:2,w:a,r:b,hold:c,reps:prs(W.reps),steps:circuit(M,2,a,b,c,prs(W.reps),w==3,WARM,COOL)}}
  const V=LV[lv],wi=Math.floor((d-1)/7),code=WEEK[(d-1)%7];
- if(code[0]=='S'){const[nm,list]=V.S[+code[1]],M=gearList(list,lv),w=pw(V.wk(wi)[0]),r=pr(V.wk(wi)[1]),h=pw(V.hold(wi));return{t:nm,kind:'S',wk:wi+1,tip:V.tip,M,rounds:V.rounds,w,r,hold:h,reps:V.reps,steps:circuit(M,V.rounds,w,r,h,V.reps,false,V.warm||WARM,COOL2)}}
+ if(code[0]=='S'){const[nm,list]=V.S[+code[1]],M=gearList(list,lv),w=pw(V.wk(wi)[0]),r=pr(V.wk(wi)[1]),h=pw(V.hold(wi));return{t:nm,kind:'S',wk:wi+1,tip:V.tip,M,rounds:V.rounds,w,r,hold:h,reps:prs(V.reps),steps:circuit(M,V.rounds,w,r,h,prs(V.reps),false,V.warm||WARM,COOL2)}}
  if(code=='C')return{t:'Cardio + core',kind:'C',wk:wi+1,tip:'A short core-and-stretch session, plus your cardio.',steps:mk(MINI,'Core & stretch'),cardio:CARD[lv].c};
  if(code=='L')return{t:'Longer cardio',kind:'L',wk:wi+1,tip:'An easy, longer session outdoors or indoors — pick by the weather.',steps:mk(MINI2,'Stretch'),cardio:CARD[lv].l};
  return{t:'Stretch & recover',kind:'M',wk:wi+1,tip:'Recovery makes you stronger. Gentle stretching, and an easy short walk if you like.',steps:mk(MOB,'Stretch')}}
 const mins=st=>Math.max(1,Math.round(st.reduce((a,s)=>a+s.s,0)/60));
+const parts=P=>{const w=secT(P.steps,x=>x.k=='Warm-up'),c=secT(P.steps,x=>x.k=='Cool-down'),t=totS(P.steps);return{w,c,m:t-w-c,t}};
 const dShort=(lv,d)=>{const p=plan(lv,d);return p.kind=='S'?(p.t.split(/[ +]/)[0]):({C:'Cardio',L:'Cardio+',M:'Stretch',R:'Easy'}[p.kind])};
 /* ===== seasons ===== */
 const SEA={winter:{n:'Winter',intro:'Short days and cold air: most of your cardio moves indoors, with snowy outdoor fun when it’s safe.',acts:['stationaryBike','treadmill','rower','stairClimb','shadowBox','jumpRope','xcSki'],
@@ -484,9 +489,9 @@ const SEA={winter:{n:'Winter',intro:'Short days and cold air: most of your cardi
   tips:['Ideal weather for longer walks, hikes and rides.','Days get shorter: wear something bright or reflective.','Wet leaves are slippery — choose shoes with grip.'],
   sess:{n:'Trail hike with hill pushes',d:'On a trail or a hilly street.',warm:[['walk',180,'Easy start']],rounds:4,set:[['hike',90,'Uphill push'],['walk',90,'Easy walk']],rest:0,cool:[['hike',180,'Steady hike'],['walk',120,'Cool-down walk'],['hamstring',60]]}}};
 function seasonSess(k){const se=SEA[k].sess,li=LVO.indexOf(S.level),st=[],swap=id=>(id=='jog'&&li<2)?'walk':(id=='jumpRope'&&li<1)?'march':id,lab=(id,l)=>id=='jog'&&li<2?'Fast walk':id=='jumpRope'&&li<1?'Fast march':l;
- se.warm.forEach(([e,s2,l])=>st.push({e:swap(e),s:s2,k:'Warm-up'+(l?' · '+lab(e,l):'')}));
- for(let r=0;r<se.rounds;r++){se.set.forEach(([e,s2,l],i)=>{st.push({e:swap(e),s:pw(s2),k:`Round ${r+1} of ${se.rounds} · ${lab(e,l)}`});if(se.rest&&i==se.set.length-1&&r<se.rounds-1)st.push({e:swap(se.set[0][0]),s:pr(se.rest),k:'Rest',rest:1})})}
- se.cool.forEach(([e,s2,l])=>st.push({e:swap(e),s:s2,k:'Cool-down'+(l?' · '+l:'')}));return{t:se.n,kind:'X',steps:st}}
+ se.warm.forEach(([e,s2,l])=>st.push({e:swap(e),s:pw(s2,swap(e)),k:'Warm-up'+(l?' · '+lab(e,l):'')}));
+ for(let r=0;r<se.rounds;r++){se.set.forEach(([e,s2,l],i)=>{st.push({e:swap(e),s:pw(s2,swap(e)),k:`Round ${r+1} of ${se.rounds} · ${lab(e,l)}`});if(se.rest&&i==se.set.length-1&&r<se.rounds-1)st.push({e:swap(se.set[0][0]),s:pr(se.rest),k:'Rest',rest:1})})}
+ se.cool.forEach(([e,s2,l])=>st.push({e:swap(e),s:pw(s2,swap(e)),k:'Cool-down'+(l?' · '+l:'')}));return{t:se.n,kind:'X',steps:st}}
 const seasonNow=()=>{if(S.set.season&&S.set.season!='auto')return S.set.season;let m=new Date().getMonth();if(S.set.hemi=='S')m=(m+6)%12;return m==11||m<2?'winter':m<5?'spring':m<8?'summer':'autumn'};
 /* ===== state ===== */
 const K='gs-app-v1',today=()=>ds(new Date()),ds=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
@@ -519,21 +524,21 @@ function hdr(){const s=streaks();$('#hdrLv').textContent=LV[S.level].n+' level';
 function habit(){const m=actDays(),w=weekDays(),t=today(),n=w.filter(d=>m[d]).length,s=streaks(),L2=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
  return `<div class="habit"><div><div class="big">${s.cur}</div><span class="help">day streak</span></div><div><div class="big">${n}/${S.set.goal}</div><span class="help">active days this week</span></div>
  <div class="wkst" style="flex:1;min-width:260px">${w.map((d,i)=>`<div>${L2[i]}<i class="${m[d]?'on':''}${d==t?' td':''}" title="${d}"></i></div>`).join('')}</div></div>`}
-function dayItems(P){const out=[],sec=s=>EX[s.e].each?`${s.s/2} s each side`:s.s>=60&&s.s%60==0?`${s.s/60} min`:`${s.s} s`;
+function dayItems(P){const out=[],sec=s=>EX[s.e].each?`${fmtT(s.s/2)} each side`:fmtT(s.s);
  const uniq=k=>{const seen=new Set;return P.steps.filter(s=>s.k==k&&!seen.has(s.e)&&seen.add(s.e))};
  if(P.kind=='S'){uniq('Warm-up').forEach(s=>out.push({id:s.e,g:'Warm-up',d:sec(s)}));
-  P.M.forEach(e=>out.push({id:e,g:'Main circuit',d:EX[e].plank?`Hold ${P.hold} s`:`${P.w} s · ${P.reps}${EX[e].side?', alternate':''}${EX[e].each?', switch halfway':''}`}));
-  if(P.steps.some(s=>s.k=='Finisher'))out.push({id:'march',g:'Finisher',d:'60 s brisk'});uniq('Cool-down').forEach(s=>out.push({id:s.e,g:'Cool-down',d:sec(s)}))}
+  P.M.forEach(e=>out.push({id:e,g:'Main circuit',d:EX[e].plank?`Hold ${fmtT(P.hold)}`:`${fmtT(EX[e].each&&P.w%2?P.w+5:P.w)} · ${P.reps}${EX[e].side?', alternate':''}${EX[e].each?', switch halfway':''}`}));
+  if(P.steps.some(s=>s.k=='Finisher'))out.push({id:'march',g:'Finisher',d:fmtT(P.steps.find(s=>s.k=='Finisher').s)+' brisk'});uniq('Cool-down').forEach(s=>out.push({id:s.e,g:'Cool-down',d:sec(s)}))}
  else P.steps.forEach(s=>out.push({id:s.e,g:s.k,d:sec(s)}));return out}
 function glance(P){const items=dayItems(P);LISTS.today=items.map(i=>i.id);LISTS.todayMeta=items;
- const sub={'Warm-up':'about 2 min','Main circuit':P.kind=='S'?`${P.rounds} rounds · ${P.w} s on, ${P.r} s rest`:'','Cool-down':'about 2–3 min','Finisher':''};
+ const pt=parts(P),fin=secT(P.steps,x=>x.k=='Finisher'),sub=P.kind=='S'?{'Warm-up':fmtT(pt.w),'Main circuit':`${fmtT(pt.m-fin)} · ${P.rounds} rounds · ${P.w} s on, ${P.r} s rest (with rests)`,'Finisher':fmtT(fin),'Cool-down':fmtT(pt.c)}:{[P.steps[0].k]:fmtT(pt.t)};
  let h='',g=null;items.forEach((it,i)=>{if(it.g!==g){if(g!==null)h+='</div>';g=it.g;h+=`<div class="gh"><h3>${g}</h3><span>${sub[g]||''}</span></div><div class="glance">`}
   h+=`<button class="tile" data-open="${it.id}" data-list="today" data-i="${i}"><span class="num">${i+1}</span>${fwH(it.id,'',true)}<div class="tx"><b>${EX[it.id].n}</b><div class="ds">${it.d}</div><div>${chips(it.id)}</div></div></button>`});
  return h+'</div>'}
 const LISTS={};
 function cardioBox(P){const sk=seasonNow(),se=SEA[sk],acts=se.acts.slice(0,3);LISTS.cardio=se.acts;
  return `<div class="cbox"><div><p class="kick">Cardio · ${se.n}</p><h2>${esc(P.cardio)}</h2><p>${se.tips[0]}</p><p class="help">Talk test: you should be able to speak in short sentences the whole time.</p>
- <div class="btns"><button class="btn pri" data-a="sess">Start: ${se.sess.n}</button><button class="btn" data-a="logc">Log cardio</button><a class="btn" href="#cardio" style="display:inline-flex;align-items:center;text-decoration:none">All ${se.n.toLowerCase()} ideas</a></div></div>
+ <div class="btns"><button class="btn pri" data-a="sess">Start: ${se.sess.n} (${fmtT(totS(seasonSess(sk).steps))})</button><button class="btn" data-a="logc">Log cardio</button><a class="btn" href="#cardio" style="display:inline-flex;align-items:center;text-decoration:none">All ${se.n.toLowerCase()} ideas</a></div></div>
  <div class="cards">${acts.map(a=>`<button class="card" data-open="${a}" data-list="cardio">${fwH(a)}<div class="tx"><b>${EX[a].n}</b></div></button>`).join('')}</div></div>`}
 const RULES=`<details class="rules"><summary>Train safely</summary><ul>
 <li><b>New to exercise or have a health condition?</b> Check with your doctor before you start, and again before a big step up.</li>
@@ -545,16 +550,16 @@ const RULES=`<details class="rules"><summary>Train safely</summary><ul>
 function vToday(){const lv=S.level,d=S.day[lv],P=plan(lv,d),V2=LV[lv],dn=S.done[lv].includes(d),min=mins(P.steps);
  const hero=P.M?P.M[0]:P.kind=='M'?'hipFlexorStretch':SEA[seasonNow()].acts[0];
  const test=lv=='start'&&(d==1||d==30)?`<p class="note">${d==1?'Day 1 check-in':'Day 30 check-in'}: count chair squats and wall push-ups in 30 seconds each, time a knee plank, and measure your waist. Add them on the <a href="#progress">Progress</a> tab.</p>`:'';
- const meta=P.kind=='S'?`About ${min} minutes · warm-up, ${P.rounds} rounds, cool-down`:P.cardio?`${min} min of moves + ${esc(P.cardio).toLowerCase()}`:`About ${min} minutes`;
+ const pt=parts(P),meta=P.kind=='S'?`Warm-up ${fmtT(pt.w)} · main ${fmtT(pt.m)} · cool-down ${fmtT(pt.c)}`:P.cardio?`${fmtT(pt.t)} of moves, plus cardio: ${esc(P.cardio).toLowerCase()}`:`${fmtT(pt.t)} of gentle moves`;
  const gl=glance(P),n=LISTS.today.length;
- return `<section class="band hero"><div class="wrap herog"><div><p class="kick">${V2.n} · Day ${d} of ${V2.len}${P.wk?' · Week '+P.wk:''}${P.wn?' · '+P.wn:''}</p><h1>${P.t}</h1><p class="meta">${meta} · ${n} moves</p><p>${P.tip}</p>${test}
+ return `<section class="band hero"><div class="wrap herog"><div><p class="kick">${V2.n} · Day ${d} of ${V2.len}${P.wk?' · Week '+P.wk:''}${P.wn?' · '+P.wn:''}</p><h1>${P.t}</h1><p class="total">Total time <b>${fmtT(pt.t)}</b> <span>· ${n} moves · ${pc().n} pace</span></p><p class="meta" style="margin-top:2px">${meta}</p><p>${P.tip}</p>${test}
  <div class="btns"><button class="btn pri" data-a="walk">Start with move 1</button><button class="btn" data-a="start">Timed session</button><button class="btn" data-a="log">${dn?'Done ✓ · log again':'Log as done'}</button></div>
  ${paceUI()}<div class="dnav"><button class="btn sm" data-a="prev"${d<=1?' disabled':''}>‹ Day ${Math.max(1,d-1)}</button><button class="btn sm" data-a="next"${d>=V2.len?' disabled':''}>Day ${Math.min(V2.len,d+1)} ›</button><a class="btn sm" href="#program" style="display:inline-flex;align-items:center;text-decoration:none">All days</a></div></div>
  <figure class="herofig"><button class="card" data-open="${hero}" data-list="today" data-i="${Math.max(0,LISTS.today.indexOf(hero))}" style="width:100%;border:0;background:none">${fwH(hero,'big')}</button><figcaption>${P.M?'First in the circuit':'Featured'}: ${EX[hero].n}. ${LEG}</figcaption></figure></div></section>
  <section class="band"><div class="wrap">${habit()}${P.cardio?cardioBox(P):''}<h2>Today at a glance</h2><p class="help">All ${n} moves in order. Tap any one for the big picture, then use <b>Next</b> to go through the rest.</p>${gl}${RULES}</div></section>`}
 let wkSel=null;
 function dayRow(lv,d){const P=plan(lv,d),ids=[...new Set(P.M?P.M:P.steps.map(s=>s.e))],dn=S.done[lv].includes(d),cur=S.day[lv]==d;
- return `<button class="dayrow${cur?' cur':''}${dn?' done':''}" data-day="${d}"><div><b>Day ${d}</b>${dn?' ✓':''}${cur?' <span class="chip">Today</span>':''}<div>${P.t}</div><div class="help">${mins(P.steps)} min${P.cardio?' + cardio':''}${P.kind=='S'?` · ${P.rounds} rounds`:''}</div></div><div class="strip">${ids.map(id=>fwH(id,'',true)).join('')}</div></button>`}
+ return `<button class="dayrow${cur?' cur':''}${dn?' done':''}" data-day="${d}"><div><b>Day ${d}</b>${dn?' ✓':''}${cur?' <span class="chip">Today</span>':''}<div>${P.t}</div><div class="help">Total ${fmtT(totS(P.steps))}${P.cardio?' + cardio':''}${P.kind=='S'?` · ${P.rounds} rounds`:''}</div></div><div class="strip">${ids.map(id=>fwH(id,'',true)).join('')}</div></button>`}
 function dayList(lv){const len=LV[lv].len,nw=Math.ceil(len/7);if(wkSel==null||wkSel>=nw)wkSel=Math.floor((S.day[lv]-1)/7);let rows='';for(let d=wkSel*7+1;d<=Math.min(len,wkSel*7+7);d++)rows+=dayRow(lv,d);
  return `<div class="wks2" role="group" aria-label="Week">${[...Array(nw)].map((_,i)=>`<button class="btn sm${i==wkSel?' pri':''}" data-wk="${i}">Week ${i+1}</button>`).join('')}</div>${rows}`}
 const SKP={hs:{n:'Handstand',d:'From pike holds to a freestanding handstand.',steps:[['plank','Forearm plank','Hold 60 s'],['pikePush','Pike push-up','10 good reps'],['crow','Crow pose','Hold 20 s'],['wallHandstand','Chest-to-wall handstand','Hold 60 s'],['handstand','Freestanding handstand','Balance 10 s, then 30 s']]},
@@ -577,13 +582,13 @@ function vMoves(){let ids=Object.keys(EX).filter(id=>!EX[id].hidden&&(mvCat=='al
  <div class="cards">${ids.map(id=>`<button class="card" data-open="${id}" data-list="moves">${fwH(id)}<div class="tx"><b>${EX[id].n}</b><div class="help">${lvn[EX[id].lv]} · ${EQ[EX[id].eq]}</div><div>${chips(id)}</div></div></button>`).join('')||'<p>No moves match. Try another filter.</p>'}</div></div></section>`}
 function vCardio(){const sk=seasonNow(),se=SEA[sk],C=CARD[S.level],w=weekDays(),cm=S.log.filter(l=>l.k=='Cardio'&&w.includes(l.d)).reduce((a,l)=>a+(+l.min||0),0);
  LISTS.cardio=se.acts;const SS=seasonSess(sk),smin=mins(SS.steps),li=LVO.indexOf(S.level);
- const sd=se.sess,sw=id=>(id=='jog'&&li<2)?'walk':(id=='jumpRope'&&li<1)?'march':id,lb=(id,l)=>id=='jog'&&li<2?'Fast walk':id=='jumpRope'&&li<1?'Fast march':(l||EX[id].n),dur=x=>x>=60&&x%60==0?x/60+' min':x+' s',it=a=>a.map(([e,x,l])=>`${esc(lb(e,l))} ${dur(x)}`).join(', ');
- const list=`<li><b>Warm-up:</b> ${it(sd.warm)}</li><li><b>Main set, ${sd.rounds} rounds${sd.rest?` (${pr(sd.rest)} s rest between rounds)`:''}:</b> ${it(sd.set.map(([e,x,l])=>[e,pw(x),l]))}</li><li><b>Cool-down:</b> ${it(sd.cool)}</li>`;
+ const sd=se.sess,sw=id=>(id=='jog'&&li<2)?'walk':(id=='jumpRope'&&li<1)?'march':id,lb=(id,l)=>id=='jog'&&li<2?'Fast walk':id=='jumpRope'&&li<1?'Fast march':(l||EX[id].n),dur=x=>fmtT(x),it=a=>a.map(([e,x,l])=>`${esc(lb(e,l))} ${dur(x)}`).join(', ');
+ const list=`<li><b>Warm-up:</b> ${it(sd.warm.map(([e,x,l])=>[e,pw(x,sw(e)),l]))}</li><li><b>Main set, ${sd.rounds} rounds${sd.rest?` (${pr(sd.rest)} s rest between rounds)`:''}:</b> ${it(sd.set.map(([e,x,l])=>[e,pw(x,sw(e)),l]))}</li><li><b>Cool-down:</b> ${it(sd.cool.map(([e,x,l])=>[e,pw(x,sw(e)),l]))}</li>`;
  return `<section class="band hero"><div class="wrap herog"><div><p class="kick">Move more · ${se.n}${S.set.season=='auto'?' (from today’s date)':''}</p><h1>${se.n} cardio</h1><p>${se.intro}</p>
  <div class="sea" role="group" aria-label="Season" style="margin-top:12px">${['auto','winter','spring','summer','autumn'].map(x=>`<button class="btn sm${(S.set.season||'auto')==x?' pri':''}" data-sea="${x}">${x=='auto'?'Auto':SEA[x].n}</button>`).join('')}</div>
  <div class="form" style="max-width:260px;margin-top:12px"><div><label for="hemi">Where you live</label><select id="hemi"><option value="N"${S.set.hemi!='S'?' selected':''}>Northern hemisphere</option><option value="S"${S.set.hemi=='S'?' selected':''}>Southern hemisphere</option></select></div></div></div>
  <figure class="herofig"><button class="card" data-open="${se.acts[0]}" data-list="cardio" style="width:100%;border:0;background:none">${fwH(se.acts[0],'big')}</button><figcaption>Top pick: ${EX[se.acts[0]].n}. ${LEG}</figcaption></figure></div></section>
- <section class="band"><div class="wrap"><div class="cbox" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)"><div><p class="kick">${se.n} session · about ${smin} min</p><h2>${se.sess.n}</h2><p class="help">${se.sess.d}</p><ul>${list}</ul>
+ <section class="band"><div class="wrap"><div class="cbox" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)"><div><p class="kick">${se.n} session</p><h2>${se.sess.n}</h2><p class="total" style="margin-top:4px">Total time <b>${fmtT(totS(SS.steps))}</b> <span>· ${pc().n} pace</span></p><p class="help">${se.sess.d}</p><ul>${list}</ul>
  ${li<2&&(sk=='summer'||sk=='winter')?'<p class="help">At your level, jogging becomes fast walking and jump rope becomes fast marching.</p>':''}
  ${paceUI()}<div class="btns"><button class="btn pri" data-a="sess">Start timed session</button><button class="btn" data-a="logc">Log cardio</button></div></div>
  <div><h3>${se.n} tips</h3><ul>${se.tips.map(t=>`<li>${t}</li>`).join('')}</ul><p class="help"><b>Your weekly target at ${LV[S.level].n}:</b> ${C.c}${C.l?`, plus one longer day: ${C.l}`:''}. This week: <b>${cm} min</b> logged.</p></div></div>
@@ -724,12 +729,12 @@ function plRun(P,meta){soundInit();PS={lv:meta.lv,d:meta.d,meta,P,S:P.steps,i:0,
  $('#plPrev').onclick=()=>go(PS.i-1);$('#plSkip').onclick=()=>go(PS.i+1);$('#plPause').onclick=pause;clearInterval(timer);timer=setInterval(step,200);go(0);$('#plX').focus()}
 function go(i){const S2=PS.S;if(i>=S2.length)return finish();PS.i=Math.max(0,i);const st=S2[PS.i],x=EX[st.e],nx=S2[PS.i+1];
  PS.end=performance.now()+st.s*1000;PS.rem=st.s*1000;PS.lb=st.s;setEx(plF,st.rest?'rest':st.e);plF.paused=false;$('#plin').classList.toggle('rest',!!st.rest);
- $('#plStep').textContent=`Step ${PS.i+1} of ${S2.length}`;$('#plKind').textContent=st.k;$('#plName').textContent=st.rest?'Rest':x.n;
+ PS.tot=totS(S2);PS.before=S2.slice(0,PS.i).reduce((a,x)=>a+x.s,0);$('#plStep').textContent=`Step ${PS.i+1} of ${S2.length}`;$('#plKind').textContent=st.k;$('#plName').textContent=st.rest?'Rest':x.n;
  $('#plNB').hidden=!st.rest;if(st.rest){setEx(plN,st.e);plN.paused=true;plN.pt=keyT(st.e);plN.drawn=false;$('#plNN').textContent=x.n}
  $('#plCue').textContent=st.rest?'Breathe in through your nose, out slowly through your mouth. Shake out your arms.':(st.main?(x.plank?'Hold and keep breathing. ':`About ${st.reps}, at your own pace — fewer is fine. `):'')+x.c.join('. ')+'.'+(x.each?' Switch sides halfway.':'');
  $('#plNext').textContent=st.rest?'':nx?'Then: '+(nx.rest?'rest':EX[nx.e].n):'Last one!';if(PS.paused){PS.paused=false;$('#plPause').textContent='Pause'}snd(st.rest?'rest':'go');step()}
 function step(){if(!PS||PS.paused||!PS.end)return;const st=PS.S[PS.i],rem=Math.max(0,PS.end-performance.now()),s=Math.ceil(rem/1000);
- $('#plTime').textContent=mmss(s);$('#plBar').style.width=(100*(1-rem/(st.s*1000))).toFixed(1)+'%';
+ $('#plTime').textContent=mmss(s);const left=Math.max(0,Math.ceil(PS.tot-PS.before-(st.s*1000-rem)/1000));$('#plStep').textContent=`Step ${PS.i+1} of ${PS.S.length} · ${mmss(left)} left of ${mmss(PS.tot)}`;$('#plBar').style.width=(100*(1-rem/(st.s*1000))).toFixed(1)+'%';
  if(s<PS.lb&&s>0){if(s<=3)snd('count');else if(EX[st.e].each&&!st.rest&&s==Math.floor(st.s/2))snd('half');else if(S.set.sound=='tick'&&!st.rest)snd(s%2?'tock':'tick')}
  PS.lb=s;if(rem<=0)go(PS.i+1)}
 function pause(){PS.paused=!PS.paused;if(PS.paused){PS.rem=PS.end-performance.now();plF.paused=true;plF.pt=(performance.now()-plF.t0)/1000}else{PS.end=performance.now()+PS.rem;plF.paused=false;plF.t0=performance.now()-plF.pt*1000}
