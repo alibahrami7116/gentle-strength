@@ -9,9 +9,11 @@ A free calisthenics training web app: from your first push-up to the handstand a
 ## What it does
 
 - **Levels:** Start (30 days) → Beginner → Intermediate → Advanced → Gym. Move up when you're ready.
-- **80+ animated moves** with the worked muscles highlighted: body-weight, bands, pull-up bar, dip bars, dumbbells, kettlebell and gym machines.
+- **110+ animated moves** with the worked muscles highlighted: body-weight, bands, pull-up bar, dip bars, dumbbells, kettlebell, barbell, cables and gym machines.
 - **Day at a glance:** every session as numbered picture tiles, then step through each move.
 - **Timed sessions** with rests, countdown and tick-tock sounds.
+- **Your week:** train 2 (gentle) to 7 days a week at gentle, medium or heavy effort: full body, upper/lower or push/pull/legs.
+- **Gym days** set by set, with rest timers, a Set done button and an optional weight log.
 - **Skill paths** for the handstand and the human flag.
 - **Cardio** suggestions that change with the season: walking, jogging, cycling, rowing.
 - **Progress:** streaks, a weekly goal, an activity calendar and strength check-ins.

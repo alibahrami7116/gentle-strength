@@ -514,7 +514,109 @@ Worked example, a heavy gym upper day:
   - The pace rule for rep targets.
 - **Step 5:** fill the slots × level pools from section 4 into real session lists, and add the set-based player.
 
+
+### Step 2 notes (added 2026-12-02)
+
+What changed from the catalog when the 16 ★ S2 moves went into `dev/next/app.html`:
+
+- **Archer push-up:** kept the `side` flag, so users alternate sides each rep. NASM describes it the same way: the working arm bends, the other "remains relatively straight" out to the side, and you alternate on each rep, 3 × 5–10 per side **[NASM-AP]**. A side view can't show an arm that reaches out sideways at full length, so the far arm is drawn as a straight, shortened arm (the `NARM` overlay). The drawing shows one side only.
+- **Tuck dragon flag:** cue 3 now reads "Lower slowly in one piece, keeping your back straight" instead of "hips straight". In the tuck version the hips are bent, but the line from the shoulders to the hips stays straight as you lower, and you rest on your shoulders, not your neck **[BM-DF]**.
+- **Australian row:** drawn face-up with the head on the left, so the chest faces the bar. Because of how the figure engine works, the only way to draw a face-up figure is with the head on the left. The existing `tableRow` has its head on the right, which means it is drawn face-down. That is a fix to consider in step 7.
+- **Wall sit:** the `calves` secondary muscle is kept as it was in the catalog. It is a minor helper here.
+
+
+### Step 3 notes (added 2026-12-03)
+
+What changed from the catalog when the 16 ★ S3 moves went into `dev/next/app.html`:
+
+- **Barbell drawing:** seen from the side, the far plate is drawn behind the body (radius 21, about a 45 cm plate at the figure's scale) and the bar end sits in the near hand. This puts the deadlift bar at real plate height off the floor.
+- **Props:** the catalog's single `rack` became two props: `rack` (squat rack, two posts, J-hooks and a safety bar just below the lowest bar position) and `benchrack` (the uprights at the head of the bench). One prop could not fit both, because a squat safety bar would sit across the bench-press bar path. The cable tower is `cable` (in front, for the face pull and push-down) and `cableT` (behind the body, for the fly). Also new: `incline`, `legcurl`, `legext`, `assist`.
+- **Arms that move out to the side** (lateral raise, cable fly, face pull): a side view cannot show an arm pointing at the camera at full length. A small hook (`pp`, with the helper `PJ()`) now draws the side-view projection of the true arm angle, so these arms look shorter as they move out to the side. The lateral raise uses the plane 30° in front of the body ("out to the sides and slightly forward"). Experience Life only says the arms rise "parallel to the floor, but no higher" with a slight elbow bend **[EL-LR]**, so the cue keeps "to shoulder height".
+- **Overhead press:** the bar starts on the front shoulders. The head moves back to let the bar pass the face, then comes forward under it, and the bar finishes "balanced over your shoulders and mid-foot" **[SL-OHP]**. At lockout the plate went above the frame, so this move gets a slightly taller view box (the new `vb` field).
+- **Deadlift:** the setup follows StrongLifts and UNMC: the bar over the middle of the foot, shins touching the bar, shoulders slightly in front of the bar, and hips and shoulders rising at the same rate **[SL-DL] [UNMC-DL]**. The way down sends the hips back first ("send the hips back first then down"), so it has its own keyframe.
+- **Face pull:** the rope is set at about eye height **[NASM-FP]**. NSCA describes scapular retraction, then horizontal abduction, then external rotation, ending with the rope's centre close to the face **[NSCA-FP]**. The cue "hands ending beside your ears" is kept.
+- **Safety:** the catalog's safety line for the squat and bench press is now a move note (`FL.rack`): "Set the safety bars just below your lowest point, or use a spotter."
+- **Other small changes:**
+  - The barbell hip thrust's easier option names the hip-thrust machine.
+  - The leg extension lists no helping muscles.
+  - The glute-focus swap to `bbHipThrust` (`GSW`) moves to step 5. The step 3 moves are only in the library, and the gym sessions have no glute-bridge slot to swap yet.
+- **Motion cards:** the lateral raise and cable fly cards ask for a front three-quarter view, because their motion goes out to the sides. A video can show that even though the drawn figure is side view only.
+
 ---
+
+### Step 4 notes (added 2026-12-04)
+
+What went into `dev/next/app.html` for the plan builder, and where it differs from sections 4–6:
+
+- **Settings:** `S.set.days` (2–7, default 3) and `S.set.effort` (`gentle`, `medium` or `heavy`, default `medium`). `fix()` puts back the default if a saved value is not valid. The Start level keeps its own 30-day plan; the "Your week" panel on the Program tab only explains the choice there.
+- **Week templates:** as in section 4, with one exception. At Beginner, Intermediate and Advanced, the 3-day week keeps the app's existing hand-written sessions, so people who never touch the new setting see the same plan as before. At the Gym level, the 3-day week is Full body A/B/C.
+- **Filling the days:** each day type is a list of movement-pattern slots (section 4). A slot takes a move from that level's pool, turned by its offset, so A and B days differ. The second push/pull/legs round turns every pool by one more. A move is never used twice in a session; if a pool runs out, the slot falls back to a related pattern (for example triceps → dip, rear shoulder → horizontal pull). The gym pools follow effort: gentle is machines and dumbbells only, medium adds the barbell basics and the cable moves, heavy puts the deadlift first in the hinge pool. Band and dumbbell swaps and the glute focus still apply afterwards. These lists are a first fill; step 5 reviews every session.
+- **Effort in the calisthenics circuits** (the circuits stay, as the plan says):
+  - Gentle: one round fewer (at least 2), 10 s less work (at least 30 s), at least 30 s rest, 10 s shorter holds, "8–12 reps of an easier version".
+  - Medium: the level as written.
+  - Heavy: one round more (at most 4), at least 30 s rest, "3–5 slow reps of a harder version".
+  - The rep text still goes through `prs()`, like before.
+- **Gym days are now sets × reps with rest timers:**
+
+  | | Gentle | Medium | Heavy |
+  |---|---|---|---|
+  | Sets | 3 (core 2) | 3 | first main lift 5, second 4, others 3 |
+  | Reps | 12–15, light | 8–12 (isolation and core 10–15) | main 3–5 then 4–6; others 6–10; isolation 10–15 |
+  | Rest, compound | 90 s | 2 min | main lifts 3 min and 2.5 min; others 2 min |
+  | Rest, isolation and core | 60 s | 75 s | 90 s |
+  | Warm-up | 4 min | 6 min | 6 min plus 3 ramp-up sets (very light × 8, about half × 5, about three-quarters × 3) before the first main lift |
+
+  The main lifts are `bbSquat bbBench deadlift ohp`, and only the first two in a session count as main. Heavy 6- and 7-day weeks do the second push/pull/legs round at medium effort (section 4).
+- **Change from the catalog: gentle gym sets.** Section 5 says 2 sets at gentle effort. With 2 sets, gentle gym days came out at 24–35 min, below the 40–75 min the plan asks for. Gentle now uses 3 sets of 12–15 light reps (core moves 2 sets). That fits ACSM's advice for people new to lifting (loads of an 8–12 RM) and for local muscular endurance (light to moderate loads, more than 15 reps, rests under 90 s): 12–15 light reps sit between the two **[ACSM09]**. Effort stays at 5–6 out of 10.
+- **Second main lift rest:** 2.5 min instead of 3, as in the worked example in section 6 (overhead press 4 × 6 with 150 s). This keeps the heavy upper day under 75 min.
+- **Frequency check:** the ACSM 2009 abstract gives 2–3 days a week for novices, 3–4 for intermediate and **4–5** for advanced training **[ACSM09]**, not 4–6 as noted in section 4. The 6- and 7-day options stay, because spreading the same weekly volume over more days changes results little **[FREQ19]**, and they repeat push/pull/legs **[PPL]** with the second round easier at heavy effort.
+- **Time of one set:** a set is shown as about 10 s of setup plus 3.5 s a rep (twice that for one-side-at-a-time moves). This estimate does not follow the pace setting, because changing the reps would change the load (section 5). Rests (`pr()`) and holds (`pw()`) do follow pace, and every total comes from the steps.
+- **Recovery day (7-day week):** the existing mobility flow plus an easy 20–30 min walk, logged as mobility. On 5–7-day weeks, strength days suggest an optional 10–20 min of easy cardio afterwards **[WHO20]**.
+- **Measured strength-day lengths at Steady pace** (all levels, day counts and weeks, from `dev/next/check_plan.py`):
+  - calisthenics: gentle 13–18 min, medium 13–24 min, heavy 14–36 min;
+  - gym: gentle 38–48 min, medium 46–56 min, heavy 46–74 min.
+  - Relaxed pace makes the rests longer, so heavy gym days can run past 75 min there.
+
+
+### Step 5 notes (added 2026-12-05)
+
+How the sessions were reviewed, what changed, and why:
+
+- **Review method:** every strength day was listed for each level × days per week × effort, with the glute focus on and off (a test-only page that calls `plan()`). Weak picks were fixed in the move pools, so the slot engine from step 4 stays as it is. No hand-written override lists were needed.
+- **Beginner pull days** had two rows: the empty rear-shoulder slot fell back to rows. That slot is now the bird dog (back extensors, with the upper back helping).
+  - Pull A: dead hang, table row, bird dog, scapular pull-up, dead bug.
+  - Pull B: scapular pull-up, Australian row, bird dog, dead hang, reverse crunch.
+- **Intermediate:**
+  - The table row is the Beginner rung, so it is out of the Intermediate pools and out of the two hand-written 3-day sessions. The Australian row replaces it, as in the row ladder [RR].
+  - Vertical pull is the pull-up negative only. The scapular pull-up moves to the shoulder-blade slot, and the "biceps or lever skill" slot is a dead hang for grip, because Intermediate has no biceps move without equipment.
+  - Known limit: at 6–7 days, Pull A and Pull B differ only in the core move. The Intermediate set of pulling moves is small.
+- **Advanced:**
+  - The biceps or lever slot is the chin-up, then skin the cat. Upper B no longer has both chin-ups and pull-ups.
+  - The 3-day Skills day uses the next rungs: crow → tuck planche, hollow hold → hollow rock.
+- **Gym, gentle effort:**
+  - The kettlebell swing is out. It is a fast, swinging move that the app rates Advanced (level 3), and gentle effort is machines and dumbbells. The seated leg curl takes its slot; section 4 lists the leg curl under hinge and hamstrings.
+  - The face pull is the rear-shoulder move, so the pull day no longer has two rows. It is a light cable move; NASM suggests 3 × 12–15 "for postural muscle development and shoulder health" [NASM-FP]. That matches gentle's 12–15 light reps.
+- **Gym, medium effort:**
+  - The "dip or second press" slot is dips, then the cable fly. Push B had two triceps isolation moves before.
+  - The pull-down order is lat pull-down, close-grip pull-down, assisted pull-up, so the close-grip version now shows up.
+- **Gym, heavy effort:** the pull day starts with the deadlift, as in [PPL]. A new `dl` slot exists only in the heavy pool and is skipped everywhere else. The deadlift comes once a week, and the legs days use the Romanian deadlift.
+- **Glute focus at the gym:**
+  - Calf raise → hip thrust at gentle effort, or barbell hip thrust at medium and heavy.
+  - Glute bridge and hip thrust → barbell hip thrust at medium and heavy.
+  - Why: in 13 trained women using 10-rep-max loads, the barbell hip thrust gave much more gluteus maximus activity than the back squat (upper glutes, mean 69.5% vs 29.4%) [HT15]. This is muscle activity, not a long-term training study.
+- **Set-aware player:**
+  - A rep set, or a ramp-up set, counts up and waits for "Set done". Then the rest timer runs (it follows the pace setting) and moves on by itself.
+  - Timed holds (planks) still count down.
+  - The set estimate only fills the progress bar and the time left.
+- **Weight field:**
+  - It is optional, in kg or lb, and shown on work sets only.
+  - It is filled in from the previous set of the same move, or else from the last session ("From your last session").
+  - The log entry keeps the top weight per move (`w`, `wu`). This supports the double progression in section 5: add weight when every set reaches the top of the range [PPL] [ACSM26].
+  - Logged minutes for a gym session are the real time from start to finish, because sets now take as long as they take.
+- **History:** old log entries have no `w`. They show as before, and `fix()` adds `wt: {}` and `set.wu: 'kg'` to old saved data.
+- **Measured strength-day lengths at Steady pace** after these changes (`dev/next/check_plan.py`):
+  - calisthenics: gentle 13–18 min, medium 13–24 min, heavy 14–36 min;
+  - gym: gentle 37–48 min, medium 46–56 min, heavy 46–74 min.
 
 ## Sources
 
@@ -526,7 +628,7 @@ Worked example, a heavy gym upper day:
   - The paper itself and ACSM's page (https://acsm.org/resistance-training-guidelines-update-2026/) could not be read this run, so the figures come from two summaries: https://www.physiotutors.com/acsm-resistance-training-guidelines/ and https://nfpt.com/beyond-the-guidelines-what-the-2026-acsm-position-stand-gets-right-and-what-it-changes-for-personal-trainers/
   - The summaries give different volume and issue numbers, and disagree on reps in reserve (2–3 vs 1–2). These notes use 1–3.
 - **[ACSM09]** ACSM. *Progression models in resistance training for healthy adults.* Med Sci Sports Exerc 2009;41(3):687–708. https://pubmed.ncbi.nlm.nih.gov/19204579/
-  - Cited for its frequency guidance (novice 2–3, intermediate 3–4, advanced 4–6 days a week). The abstract page was not re-read this run.
+  - Cited for its frequency guidance. Re-read on 2026-12-04: the abstract gives novice 2–3, intermediate 3–4 and advanced 4–5 days a week; loads of an 8–12 RM for novices; light to moderate loads (40–60% of 1 RM) for more than 15 reps with rests under 90 s for local muscular endurance; and 3–5 min rests for heavy loads (1–6 RM).
 - **[NSCA]** Mortara AJ. *How to Manipulate Rest Intervals to Maximize Strength Training Effectiveness.* NSCA Personal Training Quarterly 10.1 (2023). https://www.nsca.com/contentassets/fb8a7be6eb174934bb8844703c4de4cc/ptq-10.1.3-how-to-manipulate-rest-intervals-to-maixmize-strength-training-effectiveness.pdf
 - **[RIR]** Helms ER, Cronin J, Storey A, Zourdos MC. *Application of the repetitions in reserve-based rating of perceived exertion scale for resistance training.* Strength Cond J 2016;38(4):42–49. https://core.ac.uk/download/85256189.pdf
   - The original scale is Zourdos et al. 2016: https://openrepository.aut.ac.nz/items/efef3b25-6701-4fb5-bb82-55fcd2a26027/full
@@ -543,3 +645,14 @@ Worked example, a heavy gym upper day:
   - Not opened this run.
 - **[ACE]** American Council on Exercise, *Exercise Library*: technique references for the floor and gym moves; for example, bench press https://www.acefitness.org/resources/everyone/exercise-library/17/bench-press/ and push-up https://www.acefitness.org/resources/everyone/exercise-library/1/push-up
   - The cues in these notes are written in the app's own words, following standard coaching points.
+- **[NASM-AP]** NASM Exercise Library, *Archer Push-Up*: setup, the bent and straight arms, alternating sides, 3 × 5–10 per side. https://www.nasm.org/resource-center/exercise-library/archer-push-up
+- **[BM-DF]** Breaking Muscle, *Enter the Dragon Flag: 4 Simple Progressions for Success*: a straight line through the hips and legs as you lower, support on the shoulders and not the neck, eccentrics first, then bent-leg variations. https://breakingmuscle.com/learn/enter-the-dragon-flag-4-simple-progressions-for-success
+- **[SL-DL]** StrongLifts, *How to Deadlift with Proper Form*: the bar over mid-foot, shins touching the bar, shoulder blades over the bar, and the way down (hips back first). https://stronglifts.com/deadlift/
+- **[SL-OHP]** StrongLifts, *How to Overhead Press with Proper Form*: the bar on the front shoulders, leaning back so the head clears the bar, and the bar finishing "balanced over your shoulders and mid-foot". https://stronglifts.com/overhead-press/
+- **[UNMC-DL]** University of Nebraska Medical Center, Center for Healthy Living, *deadlift video transcript*: shoulders slightly in front of the bar, hips and shoulders rising at the same rate, and "send the hips back first then down". https://www.unmc.edu/cfhl/_documents/deadlift_video_transcript.txt
+- **[NSCA-FP]** NSCA Kinetic Select, *Face Pull (Machine)*: the sequence (scapular retraction, horizontal abduction, external rotation) and the rope finishing close to the face. https://www.nsca.com/education/articles/kinetic-select/face-pull-machine
+- **[NASM-FP]** NASM Exercise Library, *Face Pull*: the rope at about eye height, the elbows driving back, knees slightly bent. https://www.nasm.org/resource-center/exercise-library/face-pull
+  - Re-read on 2026-12-05: the main movers are the rear deltoid and rhomboids; use a weight that allows controlled movement "without momentum dominance"; "3 sets of 12-15 repetitions" for posture and shoulder health.
+- **[EL-LR]** Experience Life, *Break It Down: The Lateral Raise*: the arms rise to parallel with the floor "but no higher", with a slight elbow bend. https://experiencelife.lifetime.life/article/break-it-down-the-lateral-raise/
+- **[HT15]** Contreras B, et al. *A comparison of gluteus maximus, biceps femoris, and vastus lateralis electromyographic activity in the back squat and barbell hip thrust exercises.* J Appl Biomech 2015;31(6):452–8. https://pubmed.ncbi.nlm.nih.gov/26214739/
+  - 13 trained women, estimated 10 RM loads. The hip thrust gave more upper gluteus maximus activity (mean 69.5% vs 29.4%), lower gluteus maximus (86.8% vs 45.4%) and biceps femoris (40.8% vs 14.9%) than the back squat; vastus lateralis did not differ. The authors say long-term studies are needed.

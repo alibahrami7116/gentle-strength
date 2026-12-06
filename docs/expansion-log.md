@@ -21,3 +21,175 @@ Each run adds a dated entry: the step number, what was done, what was tested and
 - Created `dev/next/app.html` as an unchanged copy of `dev/app.html`, and built the preview (`dev/next/preview/`, cache v99).
 - Tests: `check.py` English: 0 page errors. Persian: 0 translator misses, 0 page errors. Phone-size (390×844) screenshots of Today in English and Persian look right. No screens changed in this step.
 - Next: step 2. Add the 16 ★ S2 calisthenics moves to `dev/next/app.html` with animations (and the new `lowbar` prop), plus their Persian lines.
+
+## 2026-12-02: step 2, calisthenics moves (done)
+- Added **16 animated calisthenics moves** to `dev/next/app.html`. That makes 98 visible moves (82 before).
+  - Start: wall sit.
+  - Beginner: Australian row, support hold, reverse crunch, bridge walkout.
+  - Intermediate: diamond push-up, dip negative, wall walk, hollow rock.
+  - Advanced: archer push-up, chin-up, tuck front lever, skin the cat, tuck planche, shrimp squat, tuck dragon flag.
+- Each move has a side-view animation in the existing figure engine, with its main and helping muscles marked. All 16 were checked frame by frame with the man and the woman figure.
+- The ladders these moves fill:
+  - wall sit → chair squat
+  - table row → Australian row → tuck front lever
+  - support hold → dip negative → dips
+  - pike → wall walk → wall handstand
+  - push-up → diamond → archer → pseudo-planche
+  - hollow hold → hollow rock → tuck dragon flag
+  - bridge → bridge walkout → Nordic negative
+  - Bulgarian split squat → shrimp squat → box pistol
+  - crow → tuck planche
+  - hang → skin the cat
+- New equipment: `lowbar` ("Low bar or rings"), drawn as a new `lowbar` prop (a bar on a rack upright).
+- Two new drawing helpers:
+  - `NARM` draws the archer push-up's straight far arm, shortened as seen from the side.
+  - `rk()` rotates a pose for the hollow rock.
+- The moves are in the Moves library only. Adding them to sessions is step 5.
+- Changes from the catalog are written up in `docs/research-notes.md` ("Step 2 notes", with 2 new sources):
+  - archer push-up: alternate sides, per NASM;
+  - dragon flag: cue 3 reworded;
+  - Australian row: drawn face-up.
+- Found an existing issue: `tableRow` is drawn face-down. It's a candidate fix for step 7.
+- Persian: added 97 lines to `dev/fa/dict_extra.txt` (16 names, 48 cues, 32 easier/harder lines and 1 equipment label).
+- Motion clips:
+  - Wrote 16 motion cards in `dev/next/media/cards/`, in the same format as `pushUp.json`.
+  - Added the 16 ids to `QUEUE.md`, which now lists 17 moves.
+  - `inbox/` was empty, so there were no clips to review.
+- Tests:
+  - Built the preview (cache v99).
+  - `check.py` English: 0 page errors.
+  - `check.py` Persian: 0 translator misses, 0 page errors.
+  - Phone-size (390×844) screenshots look right in English and Persian: the Moves list with the new cards, the Australian row detail, and the tuck front lever detail.
+- Next: step 3, gym and free-weight moves.
+  - Add the 16 ★ S3 moves.
+  - Add the `bb` category, the `barbell` and `cable` equipment, and the props `rack`, `cable`, `incline`, `legcurl`, `legext` and `assist`.
+  - Write their motion cards.
+
+## 2026-12-03: step 3, gym and free-weight moves (done)
+- Added **16 animated gym moves** to `dev/next/app.html`. That makes 114 visible moves (98 before).
+  - Barbell and cables (new category `bb`, "Barbell & cables"): barbell back squat, barbell bench press, deadlift, overhead press, barbell row, Romanian deadlift, barbell hip thrust, cable fly, face pull, triceps push-down.
+  - Dumbbells: incline dumbbell press (Advanced level), lateral raise (Intermediate level).
+  - Gym machines: close-grip pull-down, assisted pull-up, seated leg curl, leg extension.
+- Each move has a side-view animation with its main and helping muscles marked. All 16 were checked frame by frame with the man and the woman figure.
+- New equipment: `barbell` ("Barbell and rack") and `cable` ("Cable station").
+- New props:
+  - `rack` (squat rack with J-hooks and a safety bar) and `benchrack` (bench uprights);
+  - `cable` (tower in front) and `cableT` (tower behind, for the fly);
+  - `incline`, `legcurl`, `legext`, `assist`;
+  - dynamic parts: the barbell (far plate behind the body, bar end in the hand), cable lines to a pulley, the leg-curl and leg-extension pads, the assist pad and its lever, and the V-handle.
+- Two small engine additions:
+  - `pp` on a move draws the side-view projection of arms that move out to the side (helper `PJ()`), used by the lateral raise, cable fly and face pull.
+  - `vb` gives one move its own view box, used by the overhead press so the plate stays in frame at lockout.
+- New move note `FL.rack` (safety bars or a spotter) on the squat and bench press. The barbell moves also carry the existing load, back or pressing notes.
+- The moves are in the Moves library only. Adding them to sessions is step 5. The glute-focus swap to the barbell hip thrust is also left for step 5.
+- Research: checked the deadlift setup, the overhead-press bar path, the face pull and the lateral raise against 6 new sources. The changes from the catalog are written up in `docs/research-notes.md` ("Step 3 notes").
+- Persian: added 94 lines to `dev/fa/dict_extra.txt`: 16 names, 46 cues, 28 easier/harder lines, the category, 2 equipment labels and the safety note. Two cues and one easier line ("Dumbbell Romanian deadlift.") were already in the dictionary. Three easier/harder lines repeat between moves.
+- Motion clips:
+  - Wrote 16 motion cards in `dev/next/media/cards/`. The lateral raise and cable fly cards ask for a front three-quarter view, because their motion goes out to the sides.
+  - Added the 16 ids to `QUEUE.md`, which now lists 33 moves.
+  - `inbox/` was empty, so there were no clips to review.
+- Tests:
+  - Built the preview (cache v99).
+  - `check.py` English: 0 page errors.
+  - `check.py` Persian: 0 translator misses, 0 page errors. The only Latin text left is what was there before: the app name, the English link, and the letters L and V inside two cues.
+  - Phone-size (390×844) screenshots look right in English and Persian: the Moves list with the new filter, the barbell cards, the gym-machine cards, the deadlift detail, the overhead press detail, and the face pull detail in Persian.
+- Next: step 4, the plan builder engine.
+  - New settings for days per week (2 gentle, 3, 4, 5, 6, every day) and effort (gentle, medium, heavy), with defaults in `fix()`.
+  - Map the days to splits, and add sets × reps with rest timers that follow the pace setting.
+
+## 2026-12-04: step 4, plan builder engine (done)
+- **New settings** in `dev/next/app.html`, for every level after Start:
+  - Days per week: 2 (gentle), 3, 4, 5, 6 or every day. Stored as `S.set.days`, default 3.
+  - Effort: gentle, medium or heavy. Stored as `S.set.effort`, default medium.
+  - `fix()` puts the defaults back if a saved value is not valid.
+- **Where to change them:** a new "Your week" panel on the Program tab. It shows the split, what the effort means, and how the week is made up. Today shows a one-line summary ("Your week: 4 days a week · Upper/lower · Heavy effort") that links to it. At Start, the panel only explains that the choice opens up from Beginner.
+- **Splits:**
+  - 2 days: full body A/B.
+  - 3 days: the existing sessions at Beginner, Intermediate and Advanced, so the default plan does not change; full body A/B/C at Gym.
+  - 4 days: upper/lower.
+  - 5 days: push/pull/legs plus upper/lower.
+  - 6 days: push/pull/legs twice.
+  - Every day: push/pull/legs twice plus a new active recovery day (the mobility flow and an easy 20–30 min walk, logged as mobility).
+- **How the days are filled:** each day type is a list of movement-pattern slots, filled from per-level move pools (section 4 of the research notes). A move is never repeated in a session, and there is a fallback when a pool runs out. At the Gym level the pool follows effort: machines and dumbbells at gentle, plus barbell and cables at medium, deadlift-first at heavy.
+- **Calisthenics** keeps the timed circuits. Effort changes the rounds, work, rest, holds and the rep text ("8–12 reps of an easier version" / "3–5 slow reps of a harder version").
+- **Gym days are now sets × reps with rest timers:**
+  - Each move is "Set N of M", then a rest.
+  - Heavy days start with 3 ramp-up sets before the first main lift, and the first two main lifts get 5 × 3–5 and 4 × 4–6.
+  - Today's glance shows "Ramp-up sets" and "Main sets" groups, for example "5 sets · 3–5 heavy reps · rest 3 min".
+  - The day rows show the move count instead of rounds.
+  - Rests and holds follow the pace setting. A set's time is an estimate from its reps (this is noted in the code and the research notes).
+- **Lengths at Steady pace,** measured over every level, day count and week:
+  - calisthenics: 13–18 min (gentle), 13–24 min (medium), 14–36 min (heavy);
+  - gym: 38–48 min (gentle), 46–56 min (medium), 46–74 min (heavy).
+  - One change from the catalog: gentle gym moves get 3 sets (core moves 2) instead of 2, so gym days reach about 40 min. The reason and the ACSM source are in `docs/research-notes.md` ("Step 4 notes").
+- **Other changes:**
+  - The level cards' time ranges and the Gym card's gear and focus text are updated.
+  - On 5–7-day weeks, strength days suggest an optional 10–20 min of easy cardio.
+- **New test:** `dev/next/check_plan.py <built index.html>`. It runs every level × days × effort × pace and checks that each strength day has 5+ different moves, valid steps, and lengths in range. Result: 0 problems.
+- **Persian:** added 126 lines to `dev/fa/dict_extra.txt`:
+  - all the new strings, including "Set N of M" for up to 5 sets and the ramp-up sets;
+  - the sentences of the existing level tips (the 5–7-day weeks add a sentence after them);
+  - every Relaxed and Energetic version of the rep ranges that go through `prs()`. This also fixes an old gap: at those paces, ranges like "8–9 reps" showed in English.
+- **Motion clips:** no moves were added in this step, so no new motion cards. `inbox/` was empty, so no clips to review. `QUEUE.md` still lists 33 moves.
+- **Tests:**
+  - Built the preview (cache v99).
+  - `check.py` English: 0 page errors.
+  - `check.py` Persian: 0 translator misses, 0 page errors, and the same 6 known Latin strings as before.
+  - A separate Persian sweep clicked every days × effort choice at all four levels, all 7 days of the week, three paces, and a full heavy gym session in the player. It found 0 misses and 0 page errors; the only Latin text was the app name.
+  - Phone-size (390×844) screenshots look right in English and Persian: the Your week panel, the Gym day list, Today for a heavy Upper A, the Main sets tiles, the player on "Set 1 of 5", and a beginner push day and active recovery day.
+- **Found, for step 6:**
+  - In Persian, the " · " separator next to a number is drawn on the wrong side of the number and looks like a Persian zero. For example, "۴۵ ثانیه · ۱۰ تا ۱۵" can read like "۱۰۰". This was already there in the circuit tiles and the Today header; the set tiles use the separator too.
+  - `check.py` only reports translator misses from the last page it loads, so the sweep above is a better miss check.
+- **Next: step 5, content and player.**
+  - Review every filled session at each level and fix weak picks. For example, the beginner pull day has two rows, and a gym full body day uses kettlebell swings at gentle effort. Override them with hand-written lists where needed.
+  - Add the glute-focus swap to the barbell hip thrust.
+  - Make the player set-aware: "Set done" ends a set and starts the rest timer, plus an optional weight field.
+  - Keep logging compatible with existing history.
+
+## 2026-12-05: step 5, content and player (done)
+- **Reviewed every strength session.** Every day was listed for each level × days per week × effort, with the glute focus on and off. The weak picks were fixed in the move pools in `dev/next/app.html`; no hand-written override lists were needed. Reasons and sources are in `docs/research-notes.md` ("Step 5 notes").
+  - Beginner pull days no longer have two rows: the bird dog fills the back slot.
+  - Intermediate no longer uses the table row (a Beginner move), including in the two 3-day sessions; the Australian row replaces it. Pull days are pull-up negatives, Australian rows, scapular pull-ups and a dead hang.
+  - Advanced: chin-ups then skin the cat in the biceps or lever slot, so Upper B no longer has both chin-ups and pull-ups. The 3-day Skills day now uses the tuck planche (instead of the crow) and the hollow rock.
+  - Gym gentle: no more kettlebell swings; the seated leg curl takes that slot. Face pulls replace the second row on pull days.
+  - Gym medium: cable fly instead of a second triceps move on Push B; the close-grip pull-down now shows up.
+  - Gym heavy: the pull day starts with the deadlift (ramp-up sets, 5 × 3–5), so the deadlift comes once a week.
+- **Glute focus at the gym:** calf raises and hip thrusts swap to the barbell hip thrust at medium and heavy effort, and to the hip thrust at gentle. The Look and feel label says so.
+- **Set-aware player:**
+  - A rep set or ramp-up set counts up and waits for a new **Set done** button. The rest timer then runs (it follows pace) and moves on by itself.
+  - Timed holds still count down. The calisthenics circuits are unchanged.
+  - A set's estimate only fills the progress bar and the time left.
+- **Weight field:**
+  - It is optional, shown on work sets only, with a kg/lb choice.
+  - It is filled in from the previous set of that move, or from the last session ("From your last session").
+- **Logging:**
+  - A gym log entry keeps the top weight per move (new optional fields `w` and `wu`). Recent activity shows them, for example "Deadlift 62.5 kg".
+  - Logged minutes for a gym session are the real time from start to finish.
+  - Old entries show as before. `fix()` adds `wt: {}` and `set.wu: 'kg'` to old saved data.
+- **Persian:** added 8 lines to `dev/fa/dict_extra.txt` (Set done, the new cue sentence, the weight field, kg/lb, "From your last session", and the new glute focus label).
+- **Motion clips:** no moves were added, so no new motion cards. `inbox/` was empty, so no clips to review. `QUEUE.md` still lists 33 moves.
+- **Tests:**
+  - Built the preview (cache v99).
+  - `check_plan.py`: 0 problems.
+    - Calisthenics: 13–18 min (gentle), 13–24 min (medium), 14–36 min (heavy).
+    - Gym: 37–48 min (gentle), 46–56 min (medium), 46–74 min (heavy).
+  - `check.py` English: 0 page errors.
+  - `check.py` Persian: 0 translator misses, 0 page errors, and the same 6 known Latin strings as before.
+  - A separate player test in both languages, on a heavy gym Pull A, checked:
+    - ramp-up and work sets wait for Set done;
+    - the clock counts up, and pausing stops it;
+    - the rest after a set counts down;
+    - set 2 is filled in with set 1's weight;
+    - the log entry holds the top weight;
+    - the next session fills in "From your last session";
+    - the kg/lb choice is remembered;
+    - a beginner circuit is unchanged;
+    - an old log entry without weights still shows.
+    - Result: 0 page errors. The only Persian miss was the test's own note text.
+  - Phone-size (390×844) screenshots look right in English and Persian: Today for heavy Pull A, the player on "Set 1 of 5" with the weight field, the rest screen, the filled-in weight, Recent activity with weights, and the Look and feel sheet.
+- **Found, for step 6/7:**
+  - The weight box shows Latin digits in Persian, because input values are not translated.
+  - The glute-focus checkbox in the Look and feel sheet looks very small. This was already there; it's a candidate fix for step 7.
+- **Next: step 6, Persian.**
+  - Fix the " · " separator next to numbers (noted on 2026-12-04).
+  - Do a full Persian sweep of every new screen until it reports 0 misses and no errors.
